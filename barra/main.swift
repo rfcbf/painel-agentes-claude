@@ -42,7 +42,7 @@ final class Painelzinho: NSPanel { override var canBecomeKey: Bool { true } }
         let versao = Bundle.main.infoDictionary?["CFBundleVersion"] as? String
         for o in NSRunningApplication.runningApplications(withBundleIdentifier: eu) where o.processIdentifier != getpid() {
             let dela = o.bundleURL.flatMap { NSDictionary(contentsOf: $0.appending(path: "Contents/Info.plist")) }?["CFBundleVersion"] as? String
-            if dela == versao, o.bundleURL == Bundle.main.bundleURL {
+            if dela == versao, o.bundleURL == Bundle.main.bundleURL, !Troca.acabouDeTrocar {
                 DistributedNotificationCenter.default().postNotificationName(Self.chama, object: nil, userInfo: nil, deliverImmediately: true); return true
             }
             o.terminate()
@@ -60,6 +60,9 @@ final class Painelzinho: NSPanel { override var canBecomeKey: Bool { true } }
         balao.behavior = .transient; balao.animates = true
         teclas.faz = { [weak self] nome in nome == "nota" ? self?.anota() : self?.abreJanela() }
         teclas.liga(); pinta()
+        Atualizador.um.livre = { [weak self] in self.map { !$0.balao.isShown && $0.ajustes == nil && !($0.nota?.isVisible ?? false) } ?? false }
+        Atualizador.um.liga()
+        if UserDefaults.standard.bool(forKey: "voltaAosAjustes") { UserDefaults.standard.removeObject(forKey: "voltaAosAjustes"); abreAjustes() }
         let central = UNUserNotificationCenter.current(); central.delegate = self
         Task { _ = try? await central.requestAuthorization(options: [.alert, .sound]) }
         Task { while true { await atualiza(); await avisa(); try? await Task.sleep(for: .seconds(5)) } }
@@ -222,7 +225,7 @@ final class Painelzinho: NSPanel { override var canBecomeKey: Bool { true } }
     var k = j; k["itens"] = [[String: Any]](); vazio.quadro = Quadro(try! JSONDecoder().decode(Dados.self, from: JSONSerialization.data(withJSONObject: k)))
     let t = Teclas(), a = Acoes()
     let telas: [(String, AnyView, CGFloat?)] = [("janela", AnyView(Janela(e: cheio, acoes: a)), nil), ("vazia", AnyView(Janela(e: vazio, acoes: a)), nil), ("desligada", AnyView(Janela(e: desligado, acoes: a)), nil), ("nota", AnyView(Nota(projetos: []) {}), nil),
-        ("geral", AnyView(Geral(acoes: a)), 270), ("icone", AnyView(Aparencia(acoes: a)), 470), ("najanela", AnyView(NaJanela()), 240), ("avisos", AnyView(DosAvisos(e: cheio, acoes: a)), 260), ("atalhos", AnyView(DosAtalhos(teclas: t)), 180)]
+        ("geral", AnyView(Geral(acoes: a)), 390), ("icone", AnyView(Aparencia(acoes: a)), 470), ("najanela", AnyView(NaJanela()), 240), ("avisos", AnyView(DosAvisos(e: cheio, acoes: a)), 260), ("atalhos", AnyView(DosAtalhos(teclas: t)), 180)]
     for escuro in [false, true] {
         for (nome, v, alto) in telas {
             let h = NSHostingView(rootView: AnyView(v.frame(width: alto == nil ? nil : 520, height: alto).tint(.folha).background(Color(nsColor: .windowBackgroundColor))))
@@ -254,6 +257,17 @@ if args.contains("--teste") {
 if let k = args.firstIndex(of: "--instalar-em"), args.count > k + 1 { // teste: só copia os arquivos
     let i = Instalador(casa: args[k + 1])
     do { print("falta", i.falta); try i.copia(); print("depois", i.falta); exit(0) } catch { print("ERRO", error); exit(1) }
+}
+if args.contains("--atualizar") { // teste: procura, confere e troca, sem abrir nem reabrir
+    let pronto = DispatchSemaphore(value: 0)
+    Task.detached {
+        do {
+            let p = try await Troca.ultima()
+            if Troca.maior(p.versao, que: Troca.minha) { try Troca.poe(try await Troca.baixa(p)); print("trocou por", p.versao) } else { print("já é a mais nova") }
+        } catch { print("não trocou:", error.localizedDescription) }
+        pronto.signal()
+    }
+    pronto.wait(); exit(0)
 }
 let app = NSApplication.shared
 if let k = args.firstIndex(of: "--fotos"), args.count > k + 1 {

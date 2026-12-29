@@ -68,7 +68,7 @@ A tela Agora mostra as conversas abertas no app do Claude. As do Claude Code no 
 3. Abra o app. Se o macOS oferecer as ferramentas de linha de comando, instale e abra o app de novo.
 4. Clique no robô, na barra de menus, e em **Abrir o painel**. O endereço é <http://localhost:4777>.
 
-O app é assinado e verificado pela Apple.
+O app é assinado e verificado pela Apple e se atualiza sozinho a partir da versão 3.10.
 
 ### Windows
 
@@ -77,6 +77,12 @@ O app é assinado e verificado pela Apple.
 3. Clique no robô, na barra de tarefas, e abra o painel em <http://localhost:4777>.
 
 > A versão do Windows passa por testes automáticos a cada mudança, mas ainda foi pouco usada no dia a dia. Achou um problema? [Conte aqui](https://github.com/rfcbf/painel-agentes-claude/issues).
+
+### Atualizações
+
+Os dois apps procuram uma versão nova no GitHub a cada 6 horas e se trocam sozinhos quando não há janela deles aberta. Antes de trocar, conferem se o arquivo é o publicado aqui; no Mac, também a assinatura e a verificação da Apple. Para desligar ou procurar na hora, abra os **Ajustes** do app, no clique direito no robô.
+
+A atualização sozinha começa na versão 3.10. Quem tem uma anterior baixa e troca o app mais esta vez.
 
 ### Pelo código
 
@@ -205,7 +211,7 @@ Usa Cloudflare, outro proxy ou o Caddy em outra máquina? Veja [`servidor/LEIA-M
 ## Privacidade
 
 - O painel **só lê** os arquivos do Claude. Nunca altera, e não lê nem usa o seu login.
-- Sem conta, sem estatística de uso, sem anúncio. A única consulta à internet é a cotação do dólar, no Banco Central.
+- Sem conta, sem estatística de uso, sem anúncio. As únicas consultas à internet são a cotação do dólar, no Banco Central, e a versão mais nova do app, no GitHub, que você pode desligar.
 - A busca guarda, só no seu computador, o texto dos seus pedidos e das respostas, trocando senhas e chaves reconhecidas por `[oculto]`.
 - Com o servidor ligado, ficam guardados nele títulos, projetos e números. O texto das conversas só passa por ele enquanto você está com a página aberta, e não é gravado.
 

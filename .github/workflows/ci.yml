@@ -39,6 +39,9 @@ jobs:
           dotnet build windows/AgentesDoClaude.csproj -c Release -o saida -p:Versao=$v --nologo -v q
           if ($LASTEXITCODE) { exit 1 }
           Get-ChildItem saida | Format-Table Name, Length
+          # a mesma, com número maior, para o teste da atualização sozinha
+          dotnet build windows/AgentesDoClaude.csproj -c Release -o futura -p:Versao=99.0.0 --nologo -v q
+          if ($LASTEXITCODE) { exit 1 }
       - name: Fotografar as janelas
         shell: pwsh
         run: |
@@ -47,7 +50,7 @@ jobs:
           if ($p.ExitCode) { throw "saiu com $($p.ExitCode)" }
       - name: Instalar, usar e remover
         shell: pwsh
-        run: ./windows/testa.ps1 (Resolve-Path 'saida/Agentes do Claude.exe')
+        run: ./windows/testa.ps1 (Resolve-Path 'saida/Agentes do Claude.exe') (Resolve-Path 'futura/Agentes do Claude.exe')
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -65,7 +65,7 @@ namespace AgentesDoClaude
         public static string Versao { get { return Assembly.GetExecutingAssembly().GetName().Version.ToString(3); } }
 
         /// Copia o programa para a pasta do usuário e abre de lá. Verdadeiro quando esta cópia deve sair.
-        public static bool Muda()
+        public static bool Muda(bool quieto)
         {
             if (string.Equals(Pastas.Eu, Pastas.Exe, StringComparison.OrdinalIgnoreCase)) return false;
             var nova = !File.Exists(Pastas.Exe);
@@ -73,7 +73,7 @@ namespace AgentesDoClaude
             for (var i = 0; ; i++)
             {
                 try { File.Copy(Pastas.Eu, Pastas.Exe, true); break; }
-                catch (IOException) when (i < 20) { if (i == 0) App.AvisaAberto("sair"); Thread.Sleep(500); } // a versão antiga ainda está aberta
+                catch (Exception e) when (i < 20 && (e is IOException || e is UnauthorizedAccessException)) { if (i == 0) App.AvisaAberto("sair"); Thread.Sleep(500); } // a versão antiga ainda está aberta
             }
             Atalho();
             using (var k = Registry.CurrentUser.CreateSubKey(Desinstala))
@@ -82,7 +82,7 @@ namespace AgentesDoClaude
                 k.SetValue("Publisher", "Renato Ferraz"); k.SetValue("UninstallString", "\"" + Pastas.Exe + "\" --desinstalar"); k.SetValue("NoModify", 1); k.SetValue("NoRepair", 1);
             }
             if (nova) ComOWindows.Ligado = true;
-            Process.Start(new ProcessStartInfo(Pastas.Exe) { UseShellExecute = false });
+            Process.Start(new ProcessStartInfo(Pastas.Exe, quieto ? "--quieto" : "") { UseShellExecute = false });
             return true;
         }
 

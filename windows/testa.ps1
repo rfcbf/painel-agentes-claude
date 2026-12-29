@@ -18,6 +18,25 @@ Confere 'religa o painel que caiu' (Espera $responde)
 Get-Process 'Agentes do Claude' | Stop-Process -Force
 Confere 'painel sai com o app' (Espera { -not (Get-Process python -ErrorAction SilentlyContinue | Where-Object Path -like '*PainelAgentes*') } 20)
 Start-Process $casa -ArgumentList '--quieto'; Confere 'abre de novo' (Espera $responde)
+# Atualização sozinha: primeiro um arquivo que não confere, depois o certo
+$nova = $args[1]
+if ($nova) {
+  $loja = "$env:TEMP\loja"; New-Item -ItemType Directory -Force $loja | Out-Null; Copy-Item $nova "$loja\windows.exe"
+  function Anuncia($soma) { @{ tag_name = 'v99.0.0'; assets = @(@{ name = 'windows.exe'; browser_download_url = 'http://localhost:4799/windows.exe'; digest = "sha256:$soma" }) } | ConvertTo-Json -Depth 4 | Set-Content "$loja\versao.json" -Encoding utf8NoBOM }
+  function Versao { (Get-Item $casa).VersionInfo.FileVersion }
+  $era = Versao; $log = "$env:LOCALAPPDATA\PainelAgentes\painel.log"
+  $web = Start-Process python -ArgumentList '-m', 'http.server', '4799', '--bind', '127.0.0.1', '--directory', $loja -PassThru
+  $env:PAINEL_VERSOES = 'http://127.0.0.1:4799/versao.json'
+  Get-Process 'Agentes do Claude' | Stop-Process -Force; Start-Sleep 2
+  Anuncia ('0' * 64); Start-Process $casa -ArgumentList '--quieto'
+  Confere 'recusa arquivo que não confere' ((Espera { Select-String -Quiet 'atualização: O arquivo baixado não confere' $log -Encoding utf8 } 70) -and (Versao) -eq $era)
+  Get-Process 'Agentes do Claude' | Stop-Process -Force; Start-Sleep 2
+  Anuncia (Get-FileHash $nova).Hash.ToLower(); Start-Process $casa -ArgumentList '--quieto'
+  Confere 'troca pela versão nova' (Espera { (Versao) -like '99.0.0*' } 70)
+  Confere 'a versão nova abre o painel' (Espera { (Get-Content "$env:LOCALAPPDATA\PainelAgentes\app\versao.txt") -like '99.0.0 *' -and (& $responde) })
+  Confere 'só a versão nova aberta' (Espera { $p = @(Get-Process 'Agentes do Claude'); $p.Count -eq 1 -and $p[0].Path -eq $casa })
+  Stop-Process $web.Id
+}
 Start-Process $casa -ArgumentList '--desinstalar' -Wait
 Confere 'programa removido' (Espera { -not (Test-Path $casa) } 20)
 Confere 'não abre mais com o Windows' (-not (Get-ItemProperty $run).'Agentes do Claude')
