@@ -109,6 +109,17 @@ try:
                  '/api/semana', '/api/resumo', '/api/mes', '/api/mes.pdf', '/api/mes.csv'):
         confere(rota, pede(rota)[0], 200)
     confere('cópia', pede('/api/copia', {'acao': 'agora'})[0], 200)
+    # pronta para revisar: só espera você quando há um pedido; aberta, sai da lista das não vistas
+    ficha = app + 'local_2.json'
+    with open(ficha, encoding='utf-8') as f:
+        s = json.load(f)
+    for nome, pedido, aberta, espera in (('sem pedido', '', 60_000, ('terminou', None, True)), ('sem pedido e aberta', '', 0, ('terminou', None, False)),
+                                         ('com pedido', 'posso publicar?', 0, ('esperando', 'Para revisar', False))):
+        s.update(lastTurnEdgeAt=agora - 5000, lastFocusedAt=agora - 4000 - aberta,
+                 postTurnSummary={'status_category': 'review_ready', 'needs_action': pedido, 'status_detail': 'pronto'})
+        grava(ficha, json.dumps(s, ensure_ascii=False))
+        i = next(x for x in json.loads(pede('/api/agora')[1])['itens'] if x['id'] == 'local_2')
+        confere('revisar ' + nome, (i['estado'], i['motivo'], i['nao_vista']), espera)
     # quem ligou o painel fechou: ele também sai
     pai.kill()
     pai.wait()
