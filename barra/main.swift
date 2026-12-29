@@ -42,7 +42,7 @@ final class Painelzinho: NSPanel { override var canBecomeKey: Bool { true } }
         let versao = Bundle.main.infoDictionary?["CFBundleVersion"] as? String
         for o in NSRunningApplication.runningApplications(withBundleIdentifier: eu) where o.processIdentifier != getpid() {
             let dela = o.bundleURL.flatMap { NSDictionary(contentsOf: $0.appending(path: "Contents/Info.plist")) }?["CFBundleVersion"] as? String
-            if dela == versao, o.bundleURL == Bundle.main.bundleURL {
+            if dela == versao, o.bundleURL == Bundle.main.bundleURL, !Troca.acabouDeTrocar {
                 DistributedNotificationCenter.default().postNotificationName(Self.chama, object: nil, userInfo: nil, deliverImmediately: true); return true
             }
             o.terminate()

@@ -85,19 +85,19 @@ enum Troca {
         do { _ = try FileManager.default.replaceItemAt(Bundle.main.bundleURL, withItemAt: novo) } catch { throw Falha.pasta }
     }
 
-    /// Fecha este app e abre o que ficou no lugar dele.
-    @MainActor static func reabre() {
-        let p = Process()
+    /// Abre a versão que ficou no lugar desta e sai. A marca avisa a nova que a antiga ainda pode aparecer aberta.
+    @MainActor static func reabre() async throws {
+        UserDefaults.standard.set(Date().timeIntervalSince1970, forKey: "trocouEm")
         if ProcessInfo.processInfo.environment["XPC_SERVICE_NAME"] == ComOMac.nome {  // foi o sistema que abriu: ele mesmo reabre
-            p.executableURL = URL(filePath: "/bin/launchctl"); p.arguments = ["kickstart", "-k", "gui/\(getuid())/\(ComOMac.nome)"]
-            try? p.run()
+            let p = Process(); p.executableURL = URL(filePath: "/bin/launchctl")
+            p.arguments = ["kickstart", "-k", "gui/\(getuid())/\(ComOMac.nome)"]; try p.run()
         } else {
-            p.executableURL = URL(filePath: "/bin/sh")
-            p.arguments = ["-c", "while kill -0 \"$1\" 2>/dev/null; do sleep 0.2; done; exec /usr/bin/open \"$2\"", "sh", String(getpid()), Bundle.main.bundlePath]
-            do { try p.run() } catch { return }
+            let c = NSWorkspace.OpenConfiguration(); c.createsNewApplicationInstance = true; c.activates = false
+            _ = try await NSWorkspace.shared.openApplication(at: Bundle.main.bundleURL, configuration: c)
             NSApp.terminate(nil)
         }
     }
+    static var acabouDeTrocar: Bool { abs(Date().timeIntervalSince1970 - UserDefaults.standard.double(forKey: "trocouEm")) < 60 }
 }
 
 @MainActor final class Atualizador: ObservableObject {
@@ -133,7 +133,7 @@ enum Troca {
             guard agora || livre() else { diz = "A versão \(v) entra quando você fechar as janelas do app."; return }
             pronto = nil; try Troca.poe(novo)
             UserDefaults.standard.set(agora, forKey: "voltaAosAjustes")
-            Troca.reabre()
+            try await Troca.reabre()
         } catch { diz = error.localizedDescription }
     }
 }
