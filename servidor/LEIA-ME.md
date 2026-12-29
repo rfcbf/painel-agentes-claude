@@ -1,35 +1,50 @@
-# Painel no servidor (opcional)
+# Painel no servidor: outros casos
 
-Serve para ver o painel pelo celular ou por outro computador, com usuário e senha. O seu Mac ou PC envia os dados; nenhuma porta é aberta nele.
+O passo a passo normal está no [README](../README.md#instalar-em-um-servidor). Aqui ficam as situações diferentes.
 
-Precisa de um Linux com Python 3.9 ou mais novo (sem nenhuma dependência), um endereço seu e o Caddy, que cuida do HTTPS.
+## Já uso outro proxy (nginx, Traefik)
 
-1. Crie o usuário do serviço e copie os arquivos, na pasta do projeto:
+Rode `sudo sh servidor/instalar.sh painel.exemplo.com` mesmo sem o Caddy. O serviço fica em `127.0.0.1:4778`; aponte o seu proxy para lá, com HTTPS. O proxy precisa mandar o cabeçalho `X-Forwarded-For`, usado para bloquear quem erra a senha muitas vezes, e aceitar respostas de até 30 segundos.
 
-   ```bash
-   sudo useradd --system --user-group --shell /usr/sbin/nologin agentes-claude
-   sudo mkdir -p /opt/agentes-do-claude
-   sudo cp -R nuvem.py envio.py relatorio.py sistema.py index.html entrar.html novidades.json img servidor /opt/agentes-do-claude/
-   ```
+## Uso o túnel da Cloudflare
 
-2. Diga qual é o seu endereço e ligue o serviço:
+Aponte o túnel para o Caddy e use o segundo bloco do [`Caddyfile`](Caddyfile), que lê o endereço de quem acessa pelo cabeçalho da Cloudflare.
 
-   ```bash
-   echo 'PAINEL_URL=https://painel.exemplo.com' | sudo tee /etc/agentes-do-claude.env
-   sudo cp servidor/agentes-do-claude.service /etc/systemd/system/
-   sudo systemctl daemon-reload && sudo systemctl enable --now agentes-do-claude
-   ```
+## O Caddy está em outra máquina ou contêiner
 
-3. Junte o bloco de `servidor/Caddyfile` ao seu Caddyfile, com o seu endereço, e recarregue: `sudo systemctl reload caddy`.
-4. Gere o link de primeiro acesso, que vale 30 minutos: `sudo sh /opt/agentes-do-claude/servidor/codigo.sh`
-5. Abra o link no navegador e crie o usuário e a senha.
-6. No painel do seu computador: **Ajustes → Local ou remoto → Remoto → Conectar**.
+Diga ao serviço para ouvir na rede interna, com o IP do servidor nela:
 
-Para oferecer os apps em Ajustes, crie `/opt/agentes-do-claude/baixar` com `mac.zip` e `windows.exe`, da página de versões do projeto.
+```bash
+sudo systemctl edit agentes-do-claude
+```
+
+```ini
+[Service]
+Environment=PAINEL_ESCUTA=192.0.2.10
+```
+
+Reinicie com `sudo systemctl restart agentes-do-claude` e feche a porta 4778 para o resto. **Nunca deixe essa porta aberta para a internet.**
+
+## Oferecer os apps para baixar
+
+Crie `/opt/agentes-do-claude/baixar` e coloque lá o `mac.zip` e o `windows.exe` da [página de versões](https://github.com/rfcbf/painel-agentes-claude/releases/latest). Eles aparecem em Ajustes.
 
 ## Bom saber
 
-- Se o Caddy estiver em outra máquina ou contêiner, defina `PAINEL_ESCUTA` no serviço com o endereço da rede interna e feche a porta 4778 para o resto. Nunca deixe essa porta aberta para a internet.
 - Cinco senhas erradas em 15 minutos bloqueiam aquele endereço pelo mesmo tempo. A entrada vale 30 dias.
-- Os dados ficam em `/var/lib/agentes-do-claude`.
-- Esqueceu a senha: repita os passos 4 e 5.
+- Programa em `/opt/agentes-do-claude`, dados em `/var/lib/agentes-do-claude`, endereço em `/etc/agentes-do-claude.env`.
+- Algo deu errado? `sudo journalctl -u agentes-do-claude -n 50`
+
+## Remover
+
+Apaga o painel do servidor e tudo o que foi enviado para ele. O histórico no seu computador não muda.
+
+```bash
+sudo systemctl disable --now agentes-do-claude
+```
+
+```bash
+sudo rm -rf /opt/agentes-do-claude /var/lib/agentes-do-claude /etc/agentes-do-claude.env /etc/systemd/system/agentes-do-claude.service
+```
+
+Depois, tire o bloco do seu endereço de `/etc/caddy/Caddyfile`.

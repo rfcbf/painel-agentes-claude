@@ -56,3 +56,18 @@ jobs:
             saida/Agentes do Claude.exe
             fotos
           retention-days: 14
+  servidor:
+    name: Servidor no Linux
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Seguir o guia do README
+        run: |
+          sudo apt-get update -q && sudo apt-get install -yq caddy
+          sudo sh servidor/instalar.sh painel.localhost | tee instalou.txt
+      - name: Criar o acesso, conectar um computador e atualizar
+        run: python3 testes/servidor_teste.py instalou.txt
+      - name: Registro do serviço
+        if: failure()
+        run: sudo journalctl -u agentes-do-claude -u caddy --no-pager | tail -60
