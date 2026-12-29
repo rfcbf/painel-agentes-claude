@@ -9,6 +9,6 @@ A local dashboard for Claude Code agents: who is waiting for you, who is working
 - **From source:** `python3 servidor.py`, then open <http://localhost:4777>. Python 3.9+, no dependencies.
 - **Demo with made-up data:** `python3 demo/demo.py`, then open <http://localhost:4795>.
 
-It only reads Claude's files, runs on your computer and sends no usage statistics. Its only outside request is the US dollar rate from Brazil's Central Bank. Optionally, you can [host a copy](servidor/LEIA-ME.md) to follow your agents from your phone.
+It only reads Claude's files, runs on your computer and sends no usage statistics. Its only outside request is the US dollar rate from Brazil's Central Bank. Optionally, you can [host a copy](README.md#instalar-em-um-servidor) to follow your agents from your phone.
 
 The full guide, in Portuguese, is in [README.md](README.md). [MIT](LICENSE) licensed. Independent project, not affiliated with Anthropic.

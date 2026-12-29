@@ -10,7 +10,7 @@
 [![CI](https://github.com/rfcbf/painel-agentes-claude/actions/workflows/ci.yml/badge.svg)](https://github.com/rfcbf/painel-agentes-claude/actions/workflows/ci.yml)
 [![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue)](LICENSE)
 
-[Instalar no Mac](#mac) · [Instalar no Windows](#windows) · [Experimentar sem instalar](#experimente-sem-instalar) · [Ver no celular](#ver-no-celular) · [English](README.en.md)
+[Instalar no Mac](#mac) · [Instalar no Windows](#windows) · [Experimentar sem instalar](#experimente-sem-instalar) · [Instalar em um servidor](#instalar-em-um-servidor) · [English](README.en.md)
 
 <img src="docs/imagens/agora.webp" alt="Tela Agora: dois agentes esperam uma resposta e dois estão trabalhando">
 
@@ -138,11 +138,69 @@ No Windows, crie o mesmo arquivo em `%LOCALAPPDATA%\PainelAgentes`. Vale quando 
 
 O custo é uma **estimativa** pelo preço de tabela da API. Quem usa um plano Pro ou Max não paga esse valor: ele serve para comparar projetos. Os preços ficam em [`precos.json`](precos.json).
 
-## Ver no celular
+## Instalar em um servidor
 
-Por padrão, o painel só abre no próprio computador. Para ver de fora, instale a cópia do servidor em um Linux seu, com endereço, usuário e senha. O computador envia os dados e nenhuma porta é aberta nele.
+Por padrão, o painel só abre no próprio computador. Com uma cópia em um servidor seu, você acompanha os agentes pelo celular ou por qualquer navegador, com usuário e senha.
 
-O passo a passo está em [`servidor/LEIA-ME.md`](servidor/LEIA-ME.md).
+```mermaid
+flowchart LR
+  A["Seu Mac ou PC<br>com o Claude"] -->|envia os dados| B["Seu servidor<br>com HTTPS e senha"]
+  C["Celular ou<br>outro navegador"] -->|abre o painel| B
+```
+
+É o seu computador que procura o servidor, então nenhuma porta é aberta na sua casa. O servidor não precisa do Claude nem da sua conta.
+
+### Do que você precisa
+
+- Um servidor com **Debian 12** ou **Ubuntu 24.04**, ou mais novos. O menor plano de qualquer provedor basta.
+- Um **endereço** seu, como `painel.exemplo.com`, apontando para o IP do servidor.
+- As portas **80 e 443** liberadas, para o HTTPS.
+
+### 1. Instale no servidor
+
+Entre no servidor e rode, um de cada vez:
+
+```bash
+sudo apt update && sudo apt install -y git python3 caddy
+```
+
+```bash
+git clone https://github.com/rfcbf/painel-agentes-claude.git && cd painel-agentes-claude
+```
+
+```bash
+sudo sh servidor/instalar.sh painel.exemplo.com
+```
+
+Troque `painel.exemplo.com` pelo seu endereço. O instalador cria o serviço, que liga sozinho com o servidor, e configura o HTTPS no Caddy sem mexer no que já existe lá.
+
+### 2. Crie o usuário e a senha
+
+No fim, o instalador mostra um link que vale 30 minutos. Abra no navegador e escolha o usuário e a senha.
+
+Se o link venceu ou você esqueceu a senha, gere outro no servidor:
+
+```bash
+sudo sh /opt/agentes-do-claude/servidor/codigo.sh
+```
+
+### 3. Conecte o seu computador
+
+No Mac ou PC com o Claude, abra o painel e vá em **Ajustes → Local ou remoto → Remoto**. Preencha o endereço, o usuário e a senha e clique em **Conectar**.
+
+Em alguns segundos, seus agentes aparecem no endereço do servidor. No celular, abra o mesmo endereço e adicione à Tela de Início.
+
+### Atualizar
+
+Na pasta do projeto, no servidor:
+
+```bash
+git pull && sudo sh servidor/instalar.sh
+```
+
+O usuário, a senha e os dados continuam os mesmos.
+
+Usa Cloudflare, outro proxy ou o Caddy em outra máquina? Veja [`servidor/LEIA-ME.md`](servidor/LEIA-ME.md), que também explica como remover.
 
 ## Privacidade
 
