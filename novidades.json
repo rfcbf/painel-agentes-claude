@@ -1,5 +1,14 @@
 [
  {
+  "versao": "3.10.1",
+  "data": "2026-12-29",
+  "titulo": "Janela aberta sem cartões por cima",
+  "itens": [
+   "Quando a tela atualizava, os cartões passavam por cima da janela aberta por um instante. Agora ela fica sempre inteira.",
+   "No celular, os cartões também não cobrem mais a barra de baixo."
+  ]
+ },
+ {
   "versao": "3.10.0",
   "data": "2026-12-29",
   "titulo": "O app se atualiza sozinho",

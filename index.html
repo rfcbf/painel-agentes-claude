@@ -599,6 +599,7 @@ td .tit{font-size:16px;margin:0}
 .aviso svg{width:44px;height:66px}.aviso b{display:block;overflow-wrap:anywhere}
 @keyframes chega{from{transform:translateY(120%);opacity:0}}
 ::view-transition-group(*){animation-duration:.45s;animation-timing-function:cubic-bezier(.2,.9,.25,1)}
+#avisos{view-transition-name:avisos}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.25s}
 
 @media(min-width:1750px){.alto .blocos{height:180px;gap:5px}.cena{gap:14px 44px}.cena .ator{flex-basis:172px}.cena .ator svg{width:112px;height:168px}.ator b{font-size:16px}.ator span{font-size:15px}.balao{left:22px}}
@@ -617,6 +618,7 @@ td .tit{font-size:16px;margin:0}
 @media(max-width:860px){
   body{display:block}
   .rolaL{display:contents}
+  aside{view-transition-name:barra}#limites{view-transition-name:limites} /* ficam acima dos cartões na animação */
   #alca,aside .sigla,aside .projs,aside .rodape{display:none}
   aside{position:fixed;inset:auto 0 calc(14px + env(safe-area-inset-bottom));height:auto;z-index:7;padding:0;display:flex;align-items:center;overflow:visible;pointer-events:none}
   aside nav{flex-direction:row;gap:0;padding:5px;border-radius:26px;background:color-mix(in srgb,var(--sup2) 82%,transparent);backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);box-shadow:0 4px 18px #0003;pointer-events:auto}
@@ -847,7 +849,10 @@ function conta(no,chave,v,f){ // número que corre até o valor novo
   if(semMov()||document.hidden||de===v)return no;
   const t0=performance.now(),passo=t=>{const k=Math.min(1,(t-t0)/800),e=1-(1-k)**4;no.textContent=f(k<1?de+(v-de)*e:v);if(k<1&&no.isConnected)requestAnimationFrame(passo)};
   requestAnimationFrame(passo);return no}
-const transita=f=>document.startViewTransition&&!semMov()&&!document.hidden?(v=>{v.ready.catch(()=>{});v.finished.catch(()=>{})})(document.startViewTransition(f)):f();
+// a animação dos cartões é desenhada por cima de tudo: com uma janela aberta ela não roda, e a que estiver rodando para
+let trans=null;
+const transita=f=>{if(!document.startViewTransition||semMov()||document.hidden||document.querySelector('dialog[open],.cerim'))return f();const v=trans=document.startViewTransition(f);v.ready.catch(()=>{});v.finished.catch(()=>{}).then(()=>{if(trans===v)trans=null})};
+const mostraFolha=()=>{trans?.skipTransition();if(!$('folha').open)$('folha').showModal()};
 
 /* ---------- ações */
 async function pega(u){const r=await fetch(u);if(r.status===401&&REMOTO){location.reload();throw Error('entre de novo')}const j=await r.json();if(!r.ok)throw Error(j.erro);return j}
@@ -898,7 +903,7 @@ const dataBR=d=>d.split('-').reverse().join('/');
 function textoResumo(r){const M={terminou:'Pronto',esperando:'Espera você',trabalhando:'Em andamento'};
   return[`Resumo de ${dataBR(r.dia)}`,`${usd(r.custo)}, ${dur(r.tempo)} de trabalho dos agentes, ${r.pedidos} pedidos`,'',...r.projetos.flatMap(p=>[`${p.nome===SEM?'Avulsas':p.nome} (${usd(p.custo)}, ${dur(p.tempo)})`,...p.sessoes.map(x=>`- ${M[x.estado]}: ${x.titulo}${x.texto?'. '+x.texto:''}`),''])].join('\n').trim()}
 function abasResumo(qual){const s=el('div','seg');s.setAttribute('role','group');s.setAttribute('aria-label','Tipo de resumo');[['dia','Dia',()=>abreResumo()],['semana','Semana',()=>abreSemana(0)]].forEach(([k,n,f])=>{const b=el('button','',n);b.setAttribute('aria-pressed',k===qual);b.onclick=f;s.append(b)});return s}
-function molduraFolha(ro,bs){const d=$('folha'),px=el('button','puxa'),fx=bota(el('button','fechaX'),icone('M6 6l12 12M18 6L6 18'));naFolha='#resumo';[px,fx].forEach(b=>{b.setAttribute('aria-label','Fechar');b.onclick=fechaFolha});d.replaceChildren(px,ro);if(bs?.children.length)d.append(bs);d.append(fx);if(!d.open)d.showModal();if(!d.contains(document.activeElement)||[px,fx].includes(document.activeElement))focaFolha()}
+function molduraFolha(ro,bs){const d=$('folha'),px=el('button','puxa'),fx=bota(el('button','fechaX'),icone('M6 6l12 12M18 6L6 18'));naFolha='#resumo';[px,fx].forEach(b=>{b.setAttribute('aria-label','Fechar');b.onclick=fechaFolha});d.replaceChildren(px,ro);if(bs?.children.length)d.append(bs);d.append(fx);mostraFolha();if(!d.contains(document.activeElement)||[px,fx].includes(document.activeElement))focaFolha()}
 const compara=(a,p)=>p?varia(a,p).replace('que o anterior','que na semana anterior').replace('ao período anterior','à semana anterior').replace('o anterior','a semana anterior'):'';
 function textoSemana(w){return[`Semana de ${dataBR(w.inicio)} a ${dataBR(w.fim)}`,`${usd(w.total.custo)}${w.anterior?' ('+compara(w.total.custo,w.anterior.custo)+')':''}, ${dur(w.total.tempo)} de trabalho dos agentes, ${w.total.pedidos} pedidos em ${w.total.sessoes} sessões`,'',...w.projetos.map(p=>`- ${nomeP(p.nome)}: ${usd(p.custo)}, ${dur(p.tempo)}, ${p.pedidos} pedidos`)].join('\n')}
 async function abreSemana(v){
@@ -922,7 +927,7 @@ async function abreResumo(dia){
     r.projetos.forEach(p=>{const ul=el('ul');p.sessoes.forEach(x=>{const m=marcaPlano(x.estado==='terminou'?'feito':'agora');if(x.estado==='esperando'){m.setAttribute('class','mk esperando');m.setAttribute('aria-label','Espera você');m.append(sv('path',{d:'M12 7v6M12 16.500v.500'.replace('16.500','16.5').replace('.500','.5')}))}else if(x.estado==='terminou')m.setAttribute('aria-label','Pronto');ul.append(bota(el('li'),m,bota(el('div'),el('b','',x.titulo),x.texto&&el('span','sub',x.texto))))});
       ro.append(bota(el('div','rsP'),bicho(p.nome,'parado'),bota(el('div'),el('h3','',p.nome===SEM?'Avulsas':p.nome),el('span','sub',usd(p.custo)+' · '+dur(p.tempo)),p.sessoes.length?ul:el('p','sub','Trabalho feito dentro de sessões de outro projeto.'))))});
     const cp=el('button','bt forte','Copiar texto');cp.onclick=async()=>{try{await navigator.clipboard.writeText(textoResumo(r));cp.textContent='Copiado'}catch{cp.textContent='Não consegui copiar'}setTimeout(()=>{cp.textContent='Copiar texto'},2000)};bs.append(cp)}
-  d.replaceChildren(px,ro);if(bs.children.length)d.append(bs);d.append(fx);if(!d.open)d.showModal();if(!d.contains(document.activeElement)||[px,fx].includes(document.activeElement))focaFolha()}
+  d.replaceChildren(px,ro);if(bs.children.length)d.append(bs);d.append(fx);mostraFolha();if(!d.contains(document.activeElement)||[px,fx].includes(document.activeElement))focaFolha()}
 async function carregaHoje(){carregaLinha();try{const d=await pega('/api/metricas?dias=1'),nova=JSON.stringify(d.projetos.map(p=>p.nome)),muda=!H||nova!==H.k;d.k=nova;H=d;if((aba==='agora'||aba==='telao')&&D){if(muda)pinta();else pintaDia()}}catch(e){falha(e)}}
 const planoAberto=new Map(); // o que você abriu ou fechou vale mais que o padrão
 const NOMES={feito:'Pronto',agora:'Fazendo',falta:'Falta'};
@@ -1215,7 +1220,7 @@ function montaFolha(){
   else if(i.estado==='terminou'&&i.dispensada&&!i.arquivada)bs.append(botao('Pôr em pendentes','bt',async()=>{fechaFolha();await dispensa(i,false)()}));
   i.prs.forEach(u=>bs.append(pr(u,'bt')));
   d.replaceChildren(pux,ro,...(bs.children.length?[bs]:[]),fx);ro.scrollTop=antes}
-function abreFolha(id){naFolha=id;$('folha').replaceChildren();montaFolha();if(!$('folha').open)$('folha').showModal();focaFolha();completa(id)}
+function abreFolha(id){naFolha=id;$('folha').replaceChildren();montaFolha();mostraFolha();focaFolha();completa(id)}
 function focaFolha(){const d=$('folha');d.tabIndex=-1;d.focus({preventScroll:true})} // o foco fica na janela, e não no primeiro link dela
 $('folha').onclick=e=>{if(e.target===$('folha'))fechaFolha()};$('folha').onclose=()=>{naFolha=''};
 function cartaoC(i,k){
@@ -1603,7 +1608,7 @@ function proximaFesta(){if(naFesta||!filaFesta.length||document.hidden)return;
 document.addEventListener('visibilitychange',()=>setTimeout(proximaFesta,600));
 function confetes(a,n=18,esc=1){a.classList.add('festa');for(let k=0;k<n;k++){const i=el('i','cf'),g=k/n*6.283,r=esc*(1+k%4*.32);i.style.cssText=`--x:${Math.cos(g)*70*r}px;--y:${Math.sin(g)*56*r-30*esc}px;--d:${k%5*.05}s;background:${METAL[k%4][1]}`;a.append(i)}}
 function cerimonia(k,b,a){
-  naFesta=true;const f=el('div','cerim'),palco=el('div','palcoF'),velho=bicho(k,'parado',a),novo=bicho(k,'esperando',b),deg=el('div','degraus'),txt=el('div','txtF');
+  naFesta=true;trans?.skipTransition();const f=el('div','cerim'),palco=el('div','palcoF'),velho=bicho(k,'parado',a),novo=bicho(k,'esperando',b),deg=el('div','degraus'),txt=el('div','txtF');
   f.setAttribute('role','status');velho.classList.add('velhoR');novo.classList.add('novoR','ganha'+b);
   for(let n=1;n<=LIM.length;n++){const d=el('i',n<=a?'cheio':n<=b?'cheio agora':'');deg.append(d)}
   bota(txt,el('span','nomeF',nomeP(k)),el('strong','','Nível '+b),deg,el('p','','Ganhou '+GANHOU[b-1]));
