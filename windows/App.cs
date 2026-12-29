@@ -32,7 +32,7 @@ namespace AgentesDoClaude
             {
                 if (args.Contains("--fotos")) return Fotos(args[Array.IndexOf(args, "--fotos") + 1]);
                 if (args.Contains("--desinstalar")) { Instalador.Tira(); return 0; }
-                if (Instalador.Muda()) return 0;
+                if (Instalador.Muda(args.Contains("--quieto"))) return 0;
             }
             catch (Exception e) { MessageBox.Show(e.Message, "Agentes do Claude: não deu para instalar"); return 1; }
             bool primeiro;
@@ -65,7 +65,19 @@ namespace AgentesDoClaude
             ouvinte.AddHook((IntPtr h, int msg, IntPtr w, IntPtr l, ref bool ok) => { if (msg == 0x0312) { ok = true; AbreNota(); } return IntPtr.Zero; });
             Atalho(); Pinta(); icone.Visible = true;
             var t = new DispatcherTimer { Interval = TimeSpan.FromSeconds(5) }; t.Tick += (o, e) => Le(); t.Start(); Le();
+            Atualiza();
             if (!quieto) Dispatcher.BeginInvoke(new Action(() => Abre()), DispatcherPriority.ApplicationIdle);
+        }
+
+        /// 30 segundos depois de abrir e a cada 6 horas. Com uma janela aberta, a troca espera.
+        async void Atualiza()
+        {
+            await Task.Delay(30000); Atualizador.Limpa();
+            while (true)
+            {
+                var espera = Prefs.Liga("atualiza") && await Atualizador.Procura(false, () => janela == null && ajustes == null && nota == null);
+                await Task.Delay(espera ? TimeSpan.FromMinutes(1) : TimeSpan.FromHours(6));
+            }
         }
 
         public void Atalho()

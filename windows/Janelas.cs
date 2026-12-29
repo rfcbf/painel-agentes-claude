@@ -250,7 +250,9 @@ namespace AgentesDoClaude
             var p = new StackPanel().Em(22, 14, 22, 22);
             p.Children.Add(Grupo("Geral",
                 Chave("Abrir junto com o Windows", "O painel só funciona com este app aberto", ComOWindows.Ligado, v => ComOWindows.Ligado = v),
-                Chave("Anotar com Ctrl + Alt + N", app.AtalhoOcupado ? "Outro programa já usa esse atalho" : "Abre a nota rápida em qualquer programa", Prefs.Liga("atalho"), v => { Prefs.Poe("atalho", v); app.Atalho(); })));
+                Chave("Anotar com Ctrl + Alt + N", app.AtalhoOcupado ? "Outro programa já usa esse atalho" : "Abre a nota rápida em qualquer programa", Prefs.Liga("atalho"), v => { Prefs.Poe("atalho", v); app.Atalho(); }),
+                Chave("Atualizar sozinho", "Procura uma versão nova no GitHub a cada 6 horas", Prefs.Liga("atualiza"), v => Prefs.Poe("atualiza", v)),
+                Linha("Versão " + Instalador.Versao, Atualizador.Diz.Length == 0 ? null : Atualizador.Diz, V.Botao("Procurar agora", async () => { Atualizador.Diz = "Procurando…"; Monta(); await Atualizador.Procura(true, () => true); if (IsLoaded) Monta(); }, V.Sup2))));
             var cores = new StackPanel { Orientation = Orientation.Horizontal };
             foreach (var c in new[] { "colorido", "branco" }) cores.Children.Add(Cor(c));
             p.Children.Add(Grupo("Ícone ao lado do relógio", Linha("Cor", "Branco vira escuro quando a barra é clara", cores),
@@ -262,7 +264,7 @@ namespace AgentesDoClaude
             p.Children.Add(Grupo("Avisos",
                 Chave("Mostrar avisos", "Quando um agente precisa de você ou termina", Prefs.Liga("avisos"), v => Prefs.Poe("avisos", v)),
                 Linha("Testar", null, V.Botao("Mandar um teste", () => app.Manda("/api/foco", new { acao = "teste" }), V.Sup2))));
-            p.Children.Add(V.Colunas(V.Texto("Versão " + Instalador.Versao, 12.5, false, V.Txt2).Estica(), V.Botao("Mais ajustes no painel", () => app.AbrePainel("?local#ajustes"), null, V.Txt), V.Botao("Fechar o app", () => app.Sai(), null, V.Laranja)).Em(4, 12, 0));
+            p.Children.Add(V.Colunas(V.Texto("", 12.5).Estica(), V.Botao("Mais ajustes no painel", () => app.AbrePainel("?local#ajustes"), null, V.Txt), V.Botao("Fechar o app", () => app.Sai(), null, V.Laranja)).Em(4, 12, 0));
             Content = new ScrollViewer { VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Content = p };
         }
         static UIElement Grupo(string nome, params FrameworkElement[] linhas)

@@ -1,5 +1,14 @@
 [
  {
+  "versao": "3.10.0",
+  "data": "2026-12-29",
+  "titulo": "O app se atualiza sozinho",
+  "itens": [
+   "Os apps de Mac e Windows procuram uma versão nova a cada 6 horas e se trocam sozinhos quando não há janela deles aberta.",
+   "Nos ajustes do app dá para procurar na hora ou desligar."
+  ]
+ },
+ {
   "versao": "3.9.9",
   "data": "2026-12-29",
   "titulo": "Só espera quem pediu",

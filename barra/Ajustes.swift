@@ -8,6 +8,8 @@ enum Conta: String, CaseIterable { case esperando, trabalhando, cinco, nada
 struct Geral: View {
     let acoes: Acoes
     @State private var liga = ComOMac.ligado
+    @AppStorage("atualizaSozinho") private var sozinho = true
+    @ObservedObject private var novo = Atualizador.um
     var body: some View {
         Form {
             Section {
@@ -15,8 +17,11 @@ struct Geral: View {
             } footer: { Text("O painel continua ligado em segundo plano nos dois casos.").foregroundStyle(.secondary) }
             Section {
                 LabeledContent("Tema, moeda e robôs") { Button("Abrir no painel", action: acoes.painel) }
-                LabeledContent("Versão", value: Instalador.versao(Instalador(casa: NSHomeDirectory()).pasta + "/app") ?? "–")
             }
+            Section {
+                Toggle("Atualizar sozinho", isOn: $sozinho)
+                LabeledContent("Versão \(Troca.minha)") { Button("Procurar agora") { Task { await novo.procura(agora: true) } }.disabled(novo.ocupado) }
+            } footer: { Text(novo.diz.isEmpty ? "Procura no GitHub a cada 6 horas e troca quando não há janela do app aberta." : novo.diz).foregroundStyle(.secondary) }
             Section { Button("Fechar o app", role: .destructive) { NSApp.terminate(nil) } }
         }.formStyle(.grouped)
     }
@@ -134,7 +139,7 @@ struct DosAtalhos: View {
             let h = NSHostingController(rootView: v.frame(width: 520, height: alto).tint(.folha)); h.sizingOptions = .preferredContentSize; h.title = nome
             let i = NSTabViewItem(viewController: h); i.label = nome; i.image = NSImage(systemSymbolName: icone, accessibilityDescription: nome); abas.addTabViewItem(i)
         }
-        aba("Geral", "gearshape", 270, Geral(acoes: acoes)); aba("Ícone", "face.smiling", 500, Aparencia(acoes: acoes)); aba("Janela", "macwindow", 240, NaJanela())
+        aba("Geral", "gearshape", 390, Geral(acoes: acoes)); aba("Ícone", "face.smiling", 500, Aparencia(acoes: acoes)); aba("Janela", "macwindow", 240, NaJanela())
         aba("Avisos", "bell", 260, DosAvisos(e: e, acoes: acoes)); aba("Atalhos", "keyboard", 180, DosAtalhos(teclas: teclas))
         return abas
     }
