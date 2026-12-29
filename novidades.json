@@ -1,5 +1,13 @@
 [
  {
+  "versao": "3.9.9",
+  "data": "2026-12-29",
+  "titulo": "Só espera quem pediu",
+  "itens": [
+   "Agente que terminou sem pedir nada não aparece mais como esperando você. Ele vai para as que terminaram e você ainda não viu, e sai de lá quando você abre a conversa."
+  ]
+ },
+ {
   "versao": "3.9.8",
   "data": "2026-12-29",
   "titulo": "Projetos pelo Git",

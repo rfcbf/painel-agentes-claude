@@ -38,7 +38,7 @@ VIVAS = [
      [('Read', {'file_path': 'Receita.swift'}), ('Write', {'file_path': 'ListaDeCompras.swift'}), ('Bash', {'description': 'Compilando o app'})]),
     ('api-pagamentos', 'Trocar o provedor de Pix', 'esperando', 9, 'Posso aplicar a migração no banco de testes?', 'migração pronta, falta aplicar',
      [('Ler a documentação do provedor', 'completed'), ('Escrever a integração', 'completed'), ('Aplicar a migração', 'in_progress'), ('Testar um pagamento', 'pending')], []),
-    ('site-cafeteria', 'Nova página do cardápio', 'revisar', 48, '', 'página pronta para revisar, com fotos e preços', [], []),
+    ('site-cafeteria', 'Nova página do cardápio', 'revisar', 48, 'Veja a página e diga se posso publicar', 'página pronta para revisar, com fotos e preços', [], []),
     ('app-receitas', 'Corrigir o modo escuro', 'nova', 65, '', 'cores corrigidas em 6 telas; testes passaram', [], []),
     ('jogo-da-memoria', 'Animação das cartas', 'nova', 130, '', 'cartas viram em 300 ms, sem travar', [], []),
     ('loja-virtual', 'Atualizar as dependências', 'nova', 210, '', '14 pacotes atualizados, nada quebrou', [], []),

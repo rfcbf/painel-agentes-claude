@@ -955,7 +955,7 @@ def agora():
             estado = 'terminou'
         elif cat == 'blocked':
             estado, motivo = 'esperando', 'Travada'
-        elif cat == 'review_ready':
+        elif cat == 'review_ready' and pede:  # sem pedido, é só trabalho pronto: vai para as que você ainda não viu
             estado, motivo = 'esperando', 'Para revisar'
         elif pede:
             estado, motivo = 'esperando', 'Precisa de você'
