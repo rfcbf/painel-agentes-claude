@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Entrar · Agentes do Claude</title>
+<style>
+:root{color-scheme:light;--fundo:#e9f0ec;--sup:#fbfdfb;--sup2:#dfe9e3;--linha:#7d958c;--txt:#10201d;--txt2:#46605a;--espera:#b53d10;--foco:#ff7a45;--acao:#10201d;--acao-t:#fbfdfb;--chao:#c5d5cc}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--fundo:#0b1719;--sup:#132528;--sup2:#1b3236;--linha:#5d807f;--txt:#eef7f3;--txt2:#a9c3bd;--espera:#ff9a6e;--acao:#eef7f3;--acao-t:#0b1719;--chao:#1f3a3e}}
+#es{font-size:15px;color:var(--txt2);margin:14px 0 0}#es a{color:inherit;text-underline-offset:3px}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100dvh;background:var(--fundo);color:var(--txt);font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;display:grid;place-items:center;padding:24px 18px}
+main{width:100%;max-width:880px;background:var(--sup);border-radius:28px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.robo{background:linear-gradient(var(--chao),var(--chao)) bottom/100% 34% no-repeat var(--sup2);display:grid;place-items:end center;padding:34px 20px 30px;min-height:440px}
+.robo svg{width:min(230px,70%);height:auto;overflow:visible}
+.be,.bd{transform-box:view-box}.be{transform-origin:112px 432px}.ba{transform-box:view-box;transform-origin:326px 446px;animation:acena 3.6s ease-in-out infinite}
+@keyframes acena{0%,45%,100%{transform:none}55%,75%{transform:rotate(9deg)}65%,85%{transform:rotate(-6deg)}}
+.nao .robo svg{animation:nega .45s}@keyframes nega{25%,75%{transform:translateX(-9px)}50%{transform:translateX(9px)}}
+form{padding:44px 42px;display:flex;flex-direction:column;justify-content:center;gap:16px}
+h1{font:750 31px/1.12 ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif;letter-spacing:-.02em;margin:0;text-wrap:balance}
+p{margin:0;color:var(--txt2)}h1+p{margin:-8px 0 6px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input{font:inherit;font-size:17px;color:inherit;background:var(--fundo);border:1.5px solid var(--linha);border-radius:14px;height:50px;padding:0 15px;width:100%;outline:0}
+input:focus{border-color:var(--foco);box-shadow:0 0 0 2px var(--foco)}
+button{font:inherit;font-size:17px;font-weight:650;height:52px;border:0;border-radius:15px;background:var(--acao);color:var(--acao-t);cursor:pointer;margin-top:6px}
+button:disabled{opacity:.6}button:focus-visible{outline:3px solid var(--foco);outline-offset:2px}
+#erro{color:var(--espera);font-weight:600;min-height:1.5em}
+code{background:var(--sup2);border-radius:6px;padding:1px 6px;font-size:14.5px}
+@media(max-width:720px){body{place-items:start center;padding-top:max(18px,env(safe-area-inset-top))}main{grid-template-columns:minmax(0,1fr)}.robo{min-height:0;padding:22px 20px 14px}.robo svg{width:104px}form{padding:26px 22px 24px}h1{font-size:27px}}
+@media(prefers-reduced-motion:reduce){.ba,.nao .robo svg{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="robo" aria-hidden="true"><svg viewBox="0 0 440 660"><image class="be" href="/img/4-be.webp?2" width="440" height="660"/><image class="ba" href="/img/4-ba.webp?2" width="480" height="660"/><image href="/img/4-corpo.webp?2" width="440" height="660"/></svg></div>
+  <form id="f">
+    <h1 id="t">Agentes do Claude</h1><p id="d">Entre para ver seus agentes.</p>
+    <label>Usuário<input name="usuario" autocomplete="username" autocapitalize="none" spellcheck="false" required maxlength="80"></label>
+    <label>Senha<input name="senha" type="password" autocomplete="current-password" required maxlength="200"></label>
+    <label id="lr" hidden>Repita a senha<input name="repete" type="password" autocomplete="new-password" maxlength="200"></label>
+    <button id="b">Entrar</button>
+    <div id="erro" role="alert"></div>
+    <p id="es">Esqueceu a senha? No Mac conectado, abra o <a href="http://localhost:4777/?local&amp;aba=servidor#ajustes">painel local</a> e vá em Local ou remoto.</p>
+  </form>
+</main>
+<script>
+const SEMDONO=/*CRIAR*/false,NOVO=new URLSearchParams(location.search).has('novo'),CODIGO=NOVO?location.hash.slice(1):'',CRIAR=!!CODIGO,$=id=>document.getElementById(id),f=$('f'),c=f.elements;
+if(CRIAR){history.replaceState(null,'','/?novo');$('t').textContent=SEMDONO?'Crie o seu acesso':'Troque o seu acesso';$('d').textContent='Escolha o usuário e a senha que você vai usar para entrar.';$('lr').hidden=false;c.repete.required=true;c.senha.autocomplete='new-password';c.senha.minLength=10;c.senha.placeholder='10 letras ou mais';$('b').textContent=SEMDONO?'Criar e entrar':'Salvar e entrar';$('es').hidden=true}
+else if(SEMDONO){$('t').textContent='Falta criar o acesso';$('d').textContent='Abra o link de criação que veio na instalação. Ele vale 30 minutos e só funciona uma vez.';f.querySelectorAll('label,button').forEach(x=>x.hidden=true);$('es').hidden=true}
+addEventListener('hashchange',()=>{if(location.hash.length>1)location.reload()});
+if(CRIAR||!SEMDONO)c.usuario.focus();
+f.onsubmit=async e=>{
+  e.preventDefault();$('erro').textContent='';document.body.classList.remove('nao');
+  const diz=t=>{$('erro').textContent=t[0].toUpperCase()+t.slice(1)+'.';void document.body.offsetWidth;document.body.classList.add('nao')};
+  if(CRIAR&&c.senha.value!==c.repete.value){diz('as duas senhas estão diferentes');c.repete.focus();return}
+  $('b').disabled=true;
+  try{const r=await fetch(CRIAR?'/criar':'/entrar',{method:'POST',headers:{'X-Painel':'1'},body:JSON.stringify({usuario:c.usuario.value,senha:c.senha.value,codigo:CODIGO})}),j=await r.json();
+    if(r.ok){location.replace('/'+location.hash);return}diz(j.erro);c.senha.select()}catch{diz('sem conexão com o servidor')}
+  $('b').disabled=false};
+</script>
+</body>
+</html>

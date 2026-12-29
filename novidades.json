@@ -1,0 +1,444 @@
+[
+ {
+  "versao": "3.9.8",
+  "data": "2026-12-29",
+  "titulo": "Projetos pelo Git",
+  "itens": [
+   "O nome do projeto agora vem do repositório Git, em qualquer pasta do computador.",
+   "Modo demonstração, com conversas inventadas, para conhecer o painel antes de instalar."
+  ]
+ },
+ {
+  "versao": "3.9.7",
+  "data": "2026-12-29",
+  "titulo": "Marcar como visto",
+  "itens": [
+   "Ao abrir um agente que terminou, há o botão Marcar como visto.",
+   "Na tela Agora do computador, cada conversa terminada tem o seu Já vi."
+  ]
+ },
+ {
+  "versao": "3.9.6",
+  "data": "2026-12-29",
+  "titulo": "Robôs com sinal",
+  "itens": [
+   "Robô com ! espera você; robô com ✓ terminou e você ainda não viu. Vale na tela Agora, no Telão e no celular.",
+   "O topo da tela Agora voltou a ser como era."
+  ]
+ },
+ {
+  "versao": "3.9.5",
+  "data": "2026-12-29",
+  "titulo": "Todas as terminadas à vista",
+  "itens": [
+   "\"Terminaram e você ainda não viu\" mostra todas as conversas, não só quatro. No Telão, quando passam de seis, o último cartão diz quantas faltam e abre a lista.",
+   "O app do Mac agora é assinado e verificado pela Apple: abre em outro Mac sem aviso de segurança."
+  ]
+ },
+ {
+  "versao": "3.9.4",
+  "data": "2026-12-29",
+  "titulo": "Telão sem texto cortado",
+  "itens": [
+   "No Telão, os cartões de quatro a oito agentes cabem inteiros mesmo com a faixa das conversas que terminaram."
+  ]
+ },
+ {
+  "versao": "3.9.3",
+  "data": "2026-12-29",
+  "titulo": "Nada termina sem você ver",
+  "itens": [
+   "Conversa aberta pelo coordenador não some mais da tela Agora quando termina: fica em \"você ainda não viu\" por um dia ou até você abrir.",
+   "Ela já nasce no projeto certo, em vez de aparecer como \"Pessoal\".",
+   "\"Terminaram e você ainda não viu\" subiu: fica logo abaixo dos agentes ativos, antes do gráfico, e também aparece no Telão.",
+   "O botão Já vi tira da lista o que você não precisa abrir."
+  ]
+ },
+ {
+  "versao": "3.9.2",
+  "data": "2026-12-29",
+  "titulo": "Ajustes e ficha do agente no celular",
+  "itens": [
+   "No celular, os Ajustes viraram uma lista. Cada item abre a própria tela, e o gesto de voltar funciona.",
+   "Na ficha do agente no celular, o robô ficou menor, e os dados ocupam a largura toda."
+  ]
+ },
+ {
+  "versao": "3.9.1",
+  "data": "2026-12-29",
+  "titulo": "Ajustes no celular",
+  "itens": [
+   "Ajustes no celular: todas as seções aparecem de uma vez, sem rolar para o lado e sem a sombra que cobria a tela.",
+   "O botão do Telão não aparece mais no celular."
+  ]
+ },
+ {
+  "versao": "3.9.0",
+  "data": "2026-12-29",
+  "titulo": "App novo no Mac e no Windows",
+  "itens": [
+   "O ícone da barra de menus do Mac abre uma janela nova: quem espera você, quem trabalha e o andamento, os limites do plano, o gasto de hoje e um campo para anotar.",
+   "Tela de ajustes no app do Mac: abrir ao iniciar, ícone colorido ou branco, qual robô e qual número mostrar, avisos, pausa de uma hora e atalhos de teclado.",
+   "App para Windows 10 e 11, com janela, ajustes e avisos próprios. Baixe em Ajustes.",
+   "Telão: a barra de cima não quebra mais os títulos, e os números ficam na mesma linha."
+  ]
+ },
+ {
+  "versao": "3.8.3",
+  "data": "2026-12-29",
+  "titulo": "Subida de nível e coordenador",
+  "itens": [
+   "Quando um agente sobe de nível, o robô ganha uma comemoração na tela inteira, com o prêmio novo encaixando nele.",
+   "O robô já aparece com o prêmio na hora, em todas as telas. Antes, ele só mudava quando a conversa mudava.",
+   "Subiu com o painel fechado? A comemoração espera você abrir. Para rever, clique no robô em Ajustes, Robôs.",
+   "Conversas abertas pelo coordenador de um projeto agora aparecem com o nome da tarefa e o selo Pelo coordenador. Antes, vinham todas como Local session."
+  ]
+ },
+ {
+  "versao": "3.8.2",
+  "data": "2026-12-29",
+  "titulo": "Senha sem comandos",
+  "itens": [
+   "O acesso ao servidor é criado por um link. Não precisa mais rodar nenhum comando.",
+   "Em Ajustes, Acesso, você troca a senha direto pela tela.",
+   "Esqueceu a senha? No Mac conectado, vá em Ajustes, Local ou remoto, Trocar."
+  ]
+ },
+ {
+  "versao": "3.8.1",
+  "data": "2026-12-29",
+  "titulo": "Janela estreita",
+  "itens": [
+   "Em janelas muito estreitas, os detalhes de um agente não quebram mais o título letra por letra."
+  ]
+ },
+ {
+  "versao": "3.8.0",
+  "data": "2026-12-29",
+  "titulo": "Local ou remoto",
+  "itens": [
+   "Em Ajustes, você escolhe usar o painel só neste computador ou no seu servidor. No modo local, nada é enviado para fora.",
+   "No servidor funciona tudo: busca, fila, foco, renomear e resolver. Com o Mac desligado, aparecem os últimos dados.",
+   "O texto das conversas vem do Mac na hora em que você abre ou busca, e não fica guardado no servidor.",
+   "O app da barra de menus agora traz o painel dentro e pode ser baixado para instalar em outro Mac."
+  ]
+ },
+ {
+  "versao": "3.7.1",
+  "data": "2026-12-29",
+  "titulo": "Limites sempre à vista",
+  "itens": [
+   "O uso das 5 horas e da semana fica fixo embaixo do menu, mesmo quando você rola."
+  ]
+ },
+ {
+  "versao": "3.7.0",
+  "data": "2026-12-29",
+  "titulo": "Limites à vista e painel no servidor",
+  "itens": [
+   "Uso das 5 horas e da semana em todas as telas, com a hora em que cada um zera.",
+   "Contexto: cada conversa mostra quanto já ocupa da memória do Claude. Nos detalhes, aparece também em tokens.",
+   "Servidor, em Ajustes: este Mac manda os números para uma cópia do painel que você abre de qualquer lugar, com usuário e senha. O texto das conversas não sai daqui.",
+   "Conta do Claude, em Ajustes: plano, vencimento do login e limites, com opção de desconectar e reconectar."
+  ]
+ },
+ {
+  "versao": "3.6.0",
+  "data": "2026-12-28",
+  "titulo": "Fechamento do mês e conquistas",
+  "itens": [
+   "Onde o dinheiro foi: as conversas mais caras do mês, com o motivo provável de cada uma e o que fazer para gastar menos.",
+   "Fechamento do mês: custo, horas, pedidos e entregas por projeto, comparados com o mês anterior. Dá para baixar em PDF ou planilha.",
+   "Conquistas: medalhas e recordes a partir do seu histórico. Quando você ganha uma, o robô comemora."
+  ]
+ },
+ {
+  "versao": "3.5.0",
+  "data": "2026-12-28",
+  "titulo": "Fila com um clique e diário do projeto",
+  "itens": [
+   "Abrir no Claude: a tarefa da fila abre uma conversa nova, na pasta certa e com o texto pronto. Você confere e envia, e ela sai da fila sozinha.",
+   "Estimativa: ao anotar uma tarefa, aparece quanto os pedidos daquele projeto costumam custar e demorar, com os parecidos que você já mandou.",
+   "Diário: uma página por projeto com o que foi feito em cada dia, o custo e o que está pendente. Abra pelo projeto em Agora ou em Uso."
+  ]
+ },
+ {
+  "versao": "3.4.0",
+  "data": "2026-12-28",
+  "titulo": "Não perder nada",
+  "itens": [
+   "Avisos do Mac: quando um agente precisa de você ou termina, o macOS avisa mesmo com o painel fechado. Clicar abre a conversa.",
+   "Previsão de término: os agentes com lista de tarefas mostram quanto falta, pelo ritmo das etapas já prontas.",
+   "Choque de arquivos: o painel avisa quando dois agentes mexem no mesmo arquivo ao mesmo tempo.",
+   "Modo foco: escolha um projeto e um tempo. Os avisos dos outros ficam guardados e aparecem juntos no fim."
+  ]
+ },
+ {
+  "versao": "3.3.3",
+  "data": "2026-12-28",
+  "titulo": "Correção na lista de terminadas",
+  "itens": [
+   "Em tela larga, os nomes em \"Terminaram e você ainda não viu\" e em Terminadas apareciam escritos na vertical. Voltaram ao normal."
+  ]
+ },
+ {
+  "versao": "3.3.2",
+  "data": "2026-12-28",
+  "titulo": "Movimento funcionando",
+  "itens": [
+   "Movimento Suave e Nenhum agora valem no painel todo. Antes, a escolha não mudava nada.",
+   "Miniaturas de tema menores, com o título ao lado em telas largas.",
+   "O contorno laranja não aparece mais sozinho num item já clicado."
+  ]
+ },
+ {
+  "versao": "3.3.1",
+  "data": "2026-12-28",
+  "titulo": "Ajustes em uma coluna",
+  "itens": [
+   "Em telas largas, os itens dos Ajustes ficam um embaixo do outro."
+  ]
+ },
+ {
+  "versao": "3.3.0",
+  "data": "2026-12-28",
+  "titulo": "Ajustes refeitos",
+  "itens": [
+   "Ajustes em categorias: Aparência, Valores, Avisos, Robôs e Dados e atalhos.",
+   "Miniatura de cada tema, tamanho em barra deslizante e robôs que mostram cada tipo de movimento.",
+   "Coleção de robôs com o nível de cada projeto e o que falta para o próximo item.",
+   "O nome do agente não aparece mais marcado ao abrir os detalhes."
+  ]
+ },
+ {
+  "versao": "3.2.0",
+  "data": "2026-12-28",
+  "titulo": "Projetos certos, telão e pedidos prontos",
+  "itens": [
+   "Sessão que mexe em vários projetos agora divide custo, tempo e pedidos entre eles. Você também pode escolher o projeto nos detalhes.",
+   "Anotar na fila de qualquer app, com Control + Option + N.",
+   "Pedidos prontos: guarde os textos que você manda sempre.",
+   "Telão: robôs grandes em tela cheia, para deixar aberto no monitor.",
+   "Cópia de segurança do histórico toda semana."
+  ]
+ },
+ {
+  "versao": "3.1.1",
+  "data": "2026-12-28",
+  "titulo": "Correção no celular",
+  "itens": [
+   "O topo da tela Agora no celular mostrava um texto de erro no lugar de quantos agentes estão trabalhando."
+  ]
+ },
+ {
+  "versao": "3.1.0",
+  "data": "2026-12-28",
+  "titulo": "Busca, fila e resumo da semana",
+  "itens": [
+   "Buscar: acha a sessão pelo que foi conversado nela. Atalho ⌘K. O índice fica só neste Mac e esconde senhas e chaves.",
+   "Fila: anote o que mandar depois, por projeto. O painel avisa quando o projeto fica livre.",
+   "Resumo da semana, comparado com a semana anterior.",
+   "Previsão de quanto o mês vai fechar, na tela Uso.",
+   "Uma pendência antiga por dia, para você dizer se ainda vale."
+  ]
+ },
+ {
+  "versao": "3.0.3",
+  "data": "2026-12-28",
+  "titulo": "Agora volta para todos",
+  "itens": [
+   "Correção: clicar em Agora com um projeto escolhido volta a mostrar todos os projetos."
+  ]
+ },
+ {
+  "versao": "3.0.2",
+  "data": "2026-12-28",
+  "titulo": "Últimas 24 horas por projeto",
+  "itens": [
+   "Ao escolher um projeto, o gráfico das últimas 24 horas mostra só ele."
+  ]
+ },
+ {
+  "versao": "3.0.1",
+  "data": "2026-12-28",
+  "titulo": "Robô do projeto escolhido",
+  "itens": [
+   "Ao escolher um projeto parado, aparece o robô dele, com os acessórios e o nível."
+  ]
+ },
+ {
+  "versao": "3.0.0",
+  "data": "2026-12-28",
+  "titulo": "Seis novidades de uma vez",
+  "itens": [
+   "Agente parado há mais de 10 minutos ganha cara de preocupado e um aviso. O tempo muda em Ajustes.",
+   "Sessão que custa bem mais do que as outras do mesmo projeto é destacada.",
+   "Linha do tempo de hoje: quando cada agente trabalhou e quando ficou parado.",
+   "Resumo do dia por projeto, com botão para copiar. Os dias anteriores ficam guardados.",
+   "Robôs evoluem em 7 níveis e ganham gravata, medalha, capa, estrelas, coroa e capa dourada.",
+   "Robozinho na barra de menus do Mac, com quem espera você e quem está trabalhando."
+  ]
+ },
+ {
+  "versao": "2.3.0",
+  "data": "2026-12-28",
+  "titulo": "Cartões com detalhes e menu preso",
+  "itens": [
+   "Com dois ou mais agentes trabalhando, cada um vira um cartão pequeno, com a tarefa atual e a barra.",
+   "Clicar no cartão abre uma janela com a lista de tarefas, os passos e os botões.",
+   "O cartão se destaca quando o agente avança uma etapa.",
+   "O menu lateral não se mexe mais quando você rola a tela."
+  ]
+ },
+ {
+  "versao": "2.2.2",
+  "data": "2026-12-28",
+  "titulo": "Últimas 24 horas maior",
+  "itens": [
+   "O gráfico ficou mais alto e mostra os horários embaixo das barras."
+  ]
+ },
+ {
+  "versao": "2.2.1",
+  "data": "2026-12-28",
+  "titulo": "Gráfico das 24 horas",
+  "itens": [
+   "O gráfico Últimas 24 horas fica sempre na linha de baixo, em qualquer tamanho de tela."
+  ]
+ },
+ {
+  "versao": "2.2.0",
+  "data": "2026-12-28",
+  "titulo": "Tela Agora aproveita o espaço",
+  "itens": [
+   "Com poucos agentes, quem espera você e quem trabalha ficam lado a lado, em destaque.",
+   "Com muitos, os cartões ocupam a largura toda.",
+   "O resumo do dia aparece sempre.",
+   "Lista de tarefas toda pronta não é mais mostrada."
+  ]
+ },
+ {
+  "versao": "2.1.0",
+  "data": "2026-12-28",
+  "titulo": "Dólar oficial automático",
+  "itens": [
+   "Em reais, o painel usa a cotação oficial do Banco Central (PTAX), conferida a cada hora.",
+   "Você ainda pode digitar um valor, em Ajustes."
+  ]
+ },
+ {
+  "versao": "2.0.0",
+  "data": "2026-12-28",
+  "titulo": "Versão para celular refeita",
+  "itens": [
+   "Telas próprias para celular, com cartões curtos e barra flutuante.",
+   "Tocar em um agente abre uma folha com a lista de tarefas, os passos e os botões.",
+   "Filtro por projeto no topo da tela Agora.",
+   "Na tela Uso, tocar em uma barra do gráfico mostra o valor dela.",
+   "Ajustes em grupos, com botões maiores."
+  ]
+ },
+ {
+  "versao": "1.9.1",
+  "data": "2026-12-28",
+  "titulo": "Ajuste no celular",
+  "itens": [
+   "No resumo do dia, o valor fica em uma linha e o nome do projeto aparece inteiro."
+  ]
+ },
+ {
+  "versao": "1.9.0",
+  "data": "2026-12-28",
+  "titulo": "Terminadas em novo lugar e novidades",
+  "itens": [
+   "As sessões terminadas saíram do menu e ficam em um botão na tela Agora.",
+   "A versão aparece embaixo do nome e abre esta lista.",
+   "O painel se recarrega sozinho quando sai uma versão nova.",
+   "O rodapé mostra data e hora da última atualização, e a nota da tela Uso ficou em uma linha."
+  ]
+ },
+ {
+  "versao": "1.8.0",
+  "data": "2026-12-28",
+  "titulo": "Lista de tarefas de cada agente",
+  "itens": [
+   "Mostra o que o agente já fez, o que está fazendo e o que falta, com barra de progresso.",
+   "A lista também aparece em quem espera você."
+  ]
+ },
+ {
+  "versao": "1.7.0",
+  "data": "2026-12-28",
+  "titulo": "Tela para quando nada espera você",
+  "itens": [
+   "Destaque para quem está trabalhando, com os últimos passos ao vivo.",
+   "Resumo do dia por projeto e sessões terminadas que você ainda não viu."
+  ]
+ },
+ {
+  "versao": "1.6.0",
+  "data": "2026-12-28",
+  "titulo": "Nomes e atualização na hora",
+  "itens": [
+   "O lápis ao lado do nome muda o nome da sessão no painel.",
+   "Clicar no menu busca os dados na hora.",
+   "O painel passou a se chamar Agentes do Claude."
+  ]
+ },
+ {
+  "versao": "1.5.0",
+  "data": "2026-12-28",
+  "titulo": "Tela cheia e Ajustes",
+  "itens": [
+   "O painel ocupa toda a largura da janela.",
+   "Nova tela de Ajustes: tema, tamanho, movimento, moeda, meta, pendências, avisos e robô de cada projeto.",
+   "As escolhas valem em todos os navegadores deste Mac."
+  ]
+ },
+ {
+  "versao": "1.4.0",
+  "data": "2026-12-28",
+  "titulo": "Aceno novo e lateral ajustável",
+  "itens": [
+   "Os robôs ganharam um braço levantado de verdade para acenar.",
+   "A largura da lateral pode ser arrastada."
+  ]
+ },
+ {
+  "versao": "1.3.0",
+  "data": "2026-12-28",
+  "titulo": "Robôs e nova tela Uso",
+  "itens": [
+   "Cada projeto tem seu robô.",
+   "Tela Uso com linha de pico, meta do mês e um cartão por projeto.",
+   "Tarefas sem projeto aparecem pelo nome."
+  ]
+ },
+ {
+  "versao": "1.2.0",
+  "data": "2026-12-28",
+  "titulo": "Novo visual com movimento",
+  "itens": [
+   "Menu lateral, personagens, animações e atividade das últimas 24 horas.",
+   "Aviso no canto quando um agente termina ou precisa de você."
+  ]
+ },
+ {
+  "versao": "1.1.0",
+  "data": "2026-12-28",
+  "titulo": "Início automático",
+  "itens": [
+   "O painel liga sozinho com o Mac.",
+   "Clicar em uma sessão abre a conversa no app do Claude."
+  ]
+ },
+ {
+  "versao": "1.0.0",
+  "data": "2026-12-28",
+  "titulo": "Primeira versão",
+  "itens": [
+   "Sessões que esperam você, que estão trabalhando e que terminaram.",
+   "Custo, tempo e tokens de hoje até um ano."
+  ]
+ }
+]

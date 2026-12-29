@@ -1,0 +1,58 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [develop]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  painel:
+    name: Painel no Windows
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python testes/painel_teste.py
+        env:
+          PYTHONUTF8: '1'
+  app:
+    name: App do Windows
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Montar
+        shell: pwsh
+        run: |
+          $v = python windows/empacota.py
+          if ($LASTEXITCODE) { exit 1 }
+          dotnet build windows/AgentesDoClaude.csproj -c Release -o saida -p:Versao=$v --nologo -v q
+          if ($LASTEXITCODE) { exit 1 }
+          Get-ChildItem saida | Format-Table Name, Length
+      - name: Fotografar as janelas
+        shell: pwsh
+        run: |
+          $p = Start-Process 'saida/Agentes do Claude.exe' -ArgumentList '--fotos', "$pwd\fotos" -PassThru
+          if (-not $p.WaitForExit(60000)) { $p.Kill(); throw 'não terminou' }
+          if ($p.ExitCode) { throw "saiu com $($p.ExitCode)" }
+      - name: Instalar, usar e remover
+        shell: pwsh
+        run: ./windows/testa.ps1 (Resolve-Path 'saida/Agentes do Claude.exe')
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows
+          path: |
+            saida/Agentes do Claude.exe
+            fotos
+          retention-days: 14

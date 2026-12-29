@@ -1,0 +1,12 @@
+__pycache__/
+.DS_Store
+baixar/
+windows/painel.zip
+windows/bin/
+windows/obj/
+saida/
+fotos/
+*.p8
+*.p12
+*.cer
+.env

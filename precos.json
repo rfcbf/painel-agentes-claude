@@ -1,0 +1,20 @@
+{
+  "_fonte": "https://platform.claude.com/docs/en/about-claude/pricing (consultado em 2026-12-28). USD por milhão de tokens.",
+  "_campos": "entrada, cache 5 min, cache 1 h, leitura de cache, saída. A primeira chave que for prefixo do modelo vale.",
+  "busca_web": 0.01,
+  "modelos": [
+    ["claude-fable-5-2", 8, 10, 16, 0.20, 40],
+    ["claude-fable-5-1", 10, 12.5, 20, 0.25, 50],
+    ["claude-fable-5", 10, 12.5, 20, 1, 50],
+    ["claude-opus-5-6", 4, 5, 8, 0.20, 20],
+    ["claude-opus-5-5", 4, 5, 8, 0.20, 20],
+    ["claude-opus-5", 5, 6.25, 10, 0.5, 25],
+    ["claude-opus-4", 5, 6.25, 10, 0.5, 25],
+    ["claude-sonnet-5-6", 2, 2.5, 4, 0.10, 10],
+    ["claude-sonnet-5-5", 2, 2.5, 4, 0.10, 10],
+    ["claude-sonnet-5", 2, 2.5, 4, 0.20, 10],
+    ["claude-sonnet-4", 3, 3.75, 6, 0.30, 15],
+    ["claude-haiku-5-5", 0.10, 0.125, 0.20, 0.01, 0.50],
+    ["claude-haiku-4-5", 1, 1.25, 2, 0.10, 5]
+  ]
+}

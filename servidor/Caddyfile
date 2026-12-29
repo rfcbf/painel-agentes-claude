@@ -1,0 +1,11 @@
+# Troque pelo seu endereço. O Caddy cuida do HTTPS sozinho.
+painel.exemplo.com {
+  reverse_proxy 127.0.0.1:4778
+}
+
+# Atrás de um túnel da Cloudflare, use este no lugar do de cima:
+# http://painel.exemplo.com:80 {
+#   reverse_proxy 127.0.0.1:4778 {
+#     header_up X-Forwarded-For {http.request.header.Cf-Connecting-Ip}
+#   }
+# }

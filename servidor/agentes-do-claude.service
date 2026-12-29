@@ -1,0 +1,16 @@
+[Unit]
+Description=Agentes do Claude, cópia do servidor
+After=network.target
+
+[Service]
+User=agentes-claude
+Group=agentes-claude
+ExecStart=/usr/bin/python3 /opt/agentes-do-claude/nuvem.py
+Environment=PAINEL_DADOS=/var/lib/agentes-do-claude PORT=4778 PAINEL_ESCUTA=127.0.0.1 PYTHONDONTWRITEBYTECODE=1
+StateDirectory=agentes-do-claude
+StateDirectoryMode=0700
+NoNewPrivileges=yes
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
