@@ -576,6 +576,22 @@ def processos_vivos():
     return vivos
 
 
+FUNDO = {'pais': None, 'visto': 0.0, 'inicio': {}}
+
+
+def comandos_em_fundo(pais):
+    """{pid do Claude: quando começou (ms) o comando que ele deixou rodando}. Listar processos pesa: vale por 10 s."""
+    if pais != FUNDO['pais'] or time.time() - FUNDO['visto'] > 10:
+        agora_s, antes = time.time(), FUNDO['inicio']
+        novo = {}
+        for pid, seg in sistema.em_segundo_plano(pais).items():
+            comeco = int((agora_s - seg) * 1000) if seg is not None else None
+            velho = antes.get(pid)  # o sistema conta em segundos inteiros; sem isto a hora mudaria a cada leitura
+            novo[pid] = velho if velho and comeco and abs(velho - comeco) < 5000 else comeco
+        FUNDO.update(pais=pais, visto=time.time(), inicio=novo)
+    return FUNDO['inicio']
+
+
 def subagentes_ativos(cli):
     saida = []
     for c in glob.glob(PROJETOS + '*/' + glob.escape(cli) + '/subagents/**/*.jsonl', recursive=True):
@@ -937,6 +953,10 @@ def agora():
         por_projeto[dn.principal(sid)][sid] = g[0]
     vivos, fora = processos_vivos(), guardado.get('conta') == 'fora'
     itens = []
+    # `goes_on`: a conversa parou, mas o próprio Claude disse que o trabalho não acabou. Tarefa agendada fica de fora
+    segue = {s['sessionId'] for s in sessoes_app() if (s['postTurnSummary'] or {}).get('goes_on') is True
+             and not s['scheduledTaskId'] and not s['isArchived']}
+    fundo = comandos_em_fundo({v['pid'] for k, v in vivos.items() if k in segue and v.get('status') == 'idle'})
     for s in sessoes_app():
         sid, cli = s['sessionId'], s['cliSessionId']
         vivo = vivos.get(sid)
@@ -951,6 +971,8 @@ def agora():
             estado, motivo = 'esperando', 'Pede autorização'
         elif situacao in ('busy', 'shell'):
             estado = 'trabalhando'
+        elif sid in segue and (vivo or {}).get('pid') in fundo:
+            estado, motivo = 'trabalhando', 'Em segundo plano'
         elif s['isArchived'] or dispensadas.get(sid, -1) >= marca:
             estado = 'terminou'
         elif cat == 'blocked':
@@ -961,6 +983,8 @@ def agora():
             estado, motivo = 'esperando', 'Precisa de você'
         elif s['lastTurnCutShort']:
             estado, motivo = 'esperando', 'Interrompida'
+        elif sid in segue and time.time() * 1000 - marca < 3 * 86_400_000:
+            estado, motivo = 'esperando', 'Parou no meio'
         else:
             estado = 'terminou'
         g = gasto.get(sid) or [0.0, 0]
@@ -975,7 +999,7 @@ def agora():
             'partes': dn.divisao(sid), 'fixo': dn.escolha.get(sid),
             'estado': estado, 'motivo': motivo, 'pede': pede if estado == 'esperando' else '',
             'detalhe': '' if estado == 'trabalhando' else (r.get('status_detail') or ''),
-            'desde': (vivo or {}).get('statusUpdatedAt') if estado == 'trabalhando' else marca,
+            'desde': (motivo and fundo[vivo['pid']] or (vivo or {}).get('statusUpdatedAt')) if estado == 'trabalhando' else marca,
             'modelo': s['model'], 'esforco': s['effort'], 'arquivada': bool(s['isArchived']),
             'dispensada': dispensadas.get(sid, -1) >= marca, 'agendada': bool(s['scheduledTaskId']),
             'nao_vista': estado == 'terminou' and nao_vista(s, marca, dispensadas.get(sid, -1) >= marca),

@@ -50,7 +50,8 @@ aside{position:sticky;top:0;height:calc(100vh/var(--z));padding:18px 14px;displa
 .vertem{display:flex;align-items:center;gap:8px;padding:8px 15px;border-radius:12px;background:var(--sup2);font-weight:600;font-size:15px;transition:filter .2s,transform .15s}
 .vertem:hover{filter:brightness(1.12)}.vertem:active{transform:scale(.96)}
 .vertem svg{width:17px;height:17px}
-.palco>h1{padding-right:320px}
+.palco>h1{padding-right:410px}
+@media(max-width:1300px){.palco>.cantos{position:static;order:-1;flex-wrap:wrap;justify-content:flex-end;margin-bottom:14px}.palco>h1{padding-right:0}}
 .volta{display:inline-flex;align-items:center;gap:8px;color:var(--txt2);font-weight:600;margin-bottom:10px}
 .volta::before{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 0 2.4px 2.4px;transform:rotate(45deg)}
 .volta:hover{color:var(--txt)}

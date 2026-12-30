@@ -1,5 +1,14 @@
 [
  {
+  "versao": "3.10.3",
+  "data": "2026-12-30",
+  "titulo": "Trabalho pela metade não some mais",
+  "itens": [
+   "Conversa que deixou um comando rodando em segundo plano continua entre as que estão trabalhando, com o tempo do comando.",
+   "Conversa que parou antes de acabar aparece como Parou no meio, com o que falta fazer. Antes, as duas iam para as terminadas."
+  ]
+ },
+ {
   "versao": "3.10.2",
   "data": "2026-12-30",
   "titulo": "Ligação com o servidor não cai mais",
