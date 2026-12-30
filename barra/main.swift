@@ -52,7 +52,7 @@ final class Painelzinho: NSPanel { override var canBecomeKey: Bool { true } }
 
     func applicationDidFinishLaunching(_ n: Notification) {
         if jaAberto() { exit(0) }
-        DistributedNotificationCenter.default().addObserver(self, selector: #selector(abreAjustes), name: Self.chama, object: nil)
+        DistributedNotificationCenter.default().addObserver(self, selector: #selector(reabre), name: Self.chama, object: nil)
         guard Instalador(casa: NSHomeDirectory()).prepara() else { NSApp.terminate(nil); return }
         NSApp.mainMenu = menuPrincipal()
         item.button?.imagePosition = .imageLeading; item.button?.target = self; item.button?.action = #selector(clicou)
@@ -110,7 +110,16 @@ final class Painelzinho: NSPanel { override var canBecomeKey: Bool { true } }
     }
     func windowWillClose(_ n: Notification) { ajustes = nil }
     /// Abrir o app de novo mostra os ajustes: serve quando o ícone não coube na barra.
-    func applicationShouldHandleReopen(_ a: NSApplication, hasVisibleWindows v: Bool) -> Bool { abreAjustes(); return false }
+    func applicationShouldHandleReopen(_ a: NSApplication, hasVisibleWindows v: Bool) -> Bool { reabre(); return false }
+    /// O macOS também manda "abrir de novo" quando se clica em uma notificação, antes ou depois do clique em si.
+    /// Por isso espera um instante e só mostra os ajustes se nenhum clique em notificação chegou.
+    private var cliqueNoAviso = Date.distantPast
+    @objc func reabre() {
+        Task {
+            try? await Task.sleep(for: .milliseconds(700))
+            if Date().timeIntervalSince(cliqueNoAviso) > 3 { abreAjustes() }
+        }
+    }
 
     @objc func anota() {
         balao.performClose(nil)
@@ -202,6 +211,7 @@ final class Painelzinho: NSPanel { override var canBecomeKey: Bool { true } }
     }
     nonisolated func userNotificationCenter(_ c: UNUserNotificationCenter, didReceive r: UNNotificationResponse) async {
         let sessao = r.notification.request.content.userInfo["sessao"] as? String ?? ""
+        await MainActor.run { cliqueNoAviso = Date() }
         if sessao.isEmpty { await MainActor.run { painel() } } else { _ = await enviar("api/abrir", ["id": sessao]) }
     }
 }
