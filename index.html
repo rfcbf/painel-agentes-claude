@@ -1081,43 +1081,27 @@ function atualiza(tudo){ // só números: não mexe no que está se movendo
   document.querySelectorAll('[data-ctx]').forEach(e=>{const i=D.itens.find(x=>x.id===e.dataset.ctx);if(i?.ctx)enche(e,i)});
   document.querySelectorAll('[data-plano]').forEach(e=>{const i=D.itens.find(x=>x.id===e.dataset.plano);if(i)pintaPlano(e,i)});
   document.querySelectorAll('[data-gasto]').forEach(e=>{const i=D.itens.find(x=>x.id===e.dataset.gasto);if(i)escreve(e,consumo(i))})}
-const poucos=()=>!verAntigas&&recentes().length<=2;
 function telaAgora(){
   if(cel.matches)return celAgora();
-  const its=D.itens.filter(doFiltro),velhas=its.filter(antiga),rec=recentes(),esp=verAntigas?its.filter(i=>i.estado==='esperando'):rec,rod=rodando(),n=rec.length,destaque=poucos(),em=filtro?filtro===SEM?', sem projeto':' em '+filtro:'';
-  const f=document.createDocumentFragment(),p=bota(el('section','palco entra'+(destaque?' calmo':'')),
+  const its=D.itens.filter(doFiltro),velhas=its.filter(antiga),rec=recentes(),esp=verAntigas?its.filter(i=>i.estado==='esperando'):rec,rod=rodando(),n=rec.length,em=filtro?filtro===SEM?', sem projeto':' em '+filtro:'';
+  const f=document.createDocumentFragment(),p=bota(el('section','palco entra calmo'),
     el('h1','',n?n===1?'1 agente espera você':n+' agentes esperam você':rod.length?'Tudo andando sem você':'Tudo em dia'),
     el('p','',(n?'':'Nada espera você neste computador. ')+(rod.length?rod.length===1?'1 está trabalhando agora':rod.length+' estão trabalhando agora':'Ninguém trabalhando agora')+em+'.'+fraseTravados(rod)+semNuvem(its)));
-  if(destaque){
-    const tot=n+rod.length,r=rod.length,c=el('div','focos');
-    if(n){const ch=el('div','chamados');rec.forEach((i,k)=>ch.append(foco(i,k,false,false)));p.append(ch)}
-    if(r)c.append(trabalhando(rod,n));
-    if(!tot)c.append(bota(el('article','foco entra'),bicho(filtro||'Agentes','parado'),bota(el('div'),el('b','tit','Pode descansar, ou mandar a próxima tarefa.'),filtro&&linhaNivel(filtro),el('div','quem','Quando um agente começar, ele aparece aqui.'))));
-    if(c.children.length)p.append(c)}
-  else{
-    const cena=el('div','cena');[...rec,...rod].slice(0,14).forEach((i,k)=>{const a=liga(el('a','ator entra'),i.id);a.style.cssText=`--i:${k+2};--d:${-k*.37}s;color:inherit;text-decoration:none`;a.title=i.titulo;a.setAttribute('aria-label',i.titulo+', '+onde(i)+', '+(i.estado==='esperando'?'espera você':'trabalhando'));
-      cena.append(bota(a,bicho(quem(i),est(i)),i.estado==='esperando'&&el('i','balao','!'),el('b','',i.titulo),el('span','',onde(i))))});
-    if(!cena.children.length)cena.append(bicho(filtro||'Agentes','parado'));p.append(cena)}
+  const tot=esp.length+rod.length,r=rod.length,c=el('div','focos');
+  if(esp.length){const ch=el('div','chamados'),falta=esp.length-nEsp;esp.slice(0,nEsp).forEach((i,k)=>ch.append(foco(i,k,false,false)));p.append(ch);
+  if(falta>0)p.append(bota(el('div','pe'),botao('Mostrar mais '+Math.min(20,falta),'bt',()=>{nEsp+=20;pinta()})))}
+  if(r)c.append(trabalhando(rod,n));
+  if(!tot)c.append(bota(el('article','foco entra'),bicho(filtro||'Agentes','parado'),bota(el('div'),el('b','tit','Pode descansar, ou mandar a próxima tarefa.'),filtro&&linhaNivel(filtro),el('div','quem','Quando um agente começar, ele aparece aqui.'))));
+  if(c.children.length)p.append(c)
   p.append(cantos(its));bota(f,faixaFoco());f.append(bota(el('div','alto'),p,secaoNaoVistas(its),blocosPulso()));bota(f,filaPronta());
 
   const pe=el('div','pe');
-  if(!destaque&&esp.length){
-    const e=el('section','bloco2'),pil=el('div','pilha');e.append(bota(el('div','tn'),el('h2','','Esperando você'),el('span','',nf(esp.length))));
-    esp.slice(0,nEsp).forEach((i,k)=>{const c=nomeVT(el('article','pedido entra'),i),m=el('div'),q=el('div','quem'),ac=el('div','acoes');c.style.setProperty('--i',Math.min(k,8)+4);
-      bota(q,onde(i)+' · ',el('b','',i.motivo),' · ',tempo(i.desde,ha),consumo(i)?' · '+consumo(i):'');
-      bota(m,q,titulo(i),i.pede?el('div','fala',semSinal(i.pede)):i.detalhe&&el('div','det',i.detalhe),medCtx(i),selos(i),caixaPlano(i));
-      ac.append(liga(el('a','bt forte',i.pede?'Responder':'Abrir'),i.id));if(livre(i))ac.append(botao('Já resolvi','bt',dispensa(i,true)));i.prs.forEach(u=>ac.append(pr(u,'bt')));
-      c.onclick=abreNoFundo(i);pil.append(bota(c,roboDe(i),m,ac))});
-    e.append(pil);f.append(e);const falta=esp.length-nEsp;
-    bota(pe,falta>0&&botao('Mostrar mais '+Math.min(20,falta),'bt',()=>{nEsp+=20;pinta()}))}
   bota(pe,!verAntigas&&velhas.length>0&&botao(`Ver ${velhas.length} com mais de ${cfg.velhas} dias`,'bt',()=>{verAntigas=true;nEsp=n+20;pinta()}),
     verAntigas&&botao('Esconder as antigas','bt',()=>{verAntigas=false;nEsp=12;pinta()}),
     verAntigas&&velhas.length>0&&botao(`Marcar ${velhas.length} antigas como resolvidas`,'bt',async()=>{
       if(!confirm(`Marcar ${velhas.length} sessões com mais de ${cfg.velhas} dias como resolvidas? Elas vão para "Terminadas". Nada é apagado, e cada uma pode voltar para pendentes.`))return;
       try{for(const i of velhas)await manda('/api/dispensar',{id:i.id,ativo:true})}finally{await carrega()}}));
-  if(!destaque&&pe.children.length){f.append(pe)}
-  if(!destaque&&rod.length){const l=el('section','bloco2'),g=rod.length===1?bota(el('div','quadroT'),trabalhando(rod,3)):trabalhando(rod,3);f.append(bota(l,bota(el('div','tn'),el('h2','','Trabalhando'),el('span','',nf(rod.length))),g))}
-  f.append(secaoDia(its));bota(f,lembrete());if(destaque&&pe.children.length)f.append(pe);return f}
+  f.append(secaoDia(its));bota(f,lembrete());if(pe.children.length)f.append(pe);return f}
 
 /* ---------- uso */
 function rotulo(t,u,longo){const d=new Date(t);if(u==='hora')return d.getHours()+'h';

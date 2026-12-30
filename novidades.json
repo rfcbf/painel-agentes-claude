@@ -1,5 +1,13 @@
 [
  {
+  "versao": "3.10.5",
+  "data": "2026-12-30",
+  "titulo": "Sempre cartões grandes",
+  "itens": [
+   "Quem espera você aparece sempre em cartão grande no topo da tela Agora, com o botão de responder, seja qual for o número de agentes."
+  ]
+ },
+ {
   "versao": "3.10.4",
   "data": "2026-12-30",
   "titulo": "Selo de gasto mais claro",
