@@ -1,5 +1,13 @@
 [
  {
+  "versao": "3.10.6",
+  "data": "2026-12-30",
+  "titulo": "Clique na notificação",
+  "itens": [
+   "No app do Mac, clicar em uma notificação abre só a conversa. Antes, a janela de ajustes do app abria junto."
+  ]
+ },
+ {
   "versao": "3.10.5",
   "data": "2026-12-30",
   "titulo": "Sempre cartões grandes",
