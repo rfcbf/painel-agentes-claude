@@ -11,11 +11,13 @@ import hashlib
 import json
 import os
 import re
+import socket
 import threading
 import time
+from http.client import HTTPSConnection
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlparse
-from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
+from urllib.request import HTTPRedirectHandler, HTTPSHandler, ProxyHandler, Request, build_opener
 
 TEXTOS = {'id', 'titulo', 'original', 'nome', 'projeto', 'fixo', 'estado', 'motivo', 'mes', 'dia', 'dias', 'inicio', 'fim', 'unidade',
           'modelo', 'esforco', 'primeiro', 'desde', 'pedidos_no_dia', 'entregas_no_dia', 'partes', 'sem_preco', 's', 'quando'}
@@ -74,6 +76,39 @@ def endereco(texto):
     return '%s://%s' % (u.scheme, u.netloc.lower())
 
 
+def liga(destino, prazo=None, origem=None, *, cada=5, **_):
+    """Abre a conexão por IPv4 e, se não der, por IPv6. Cada caminho tem só `cada` segundos: há rede que anuncia IPv6
+    sem saída para a internet, e o Python esperaria o prazo inteiro em cada endereço antes de tentar o seguinte."""
+    erro = None
+    casas = sorted(socket.getaddrinfo(*destino[:2], type=socket.SOCK_STREAM), key=lambda c: c[0] != socket.AF_INET)
+    for familia, tipo, proto, _nome, casa in casas:
+        s = None
+        try:
+            s = socket.socket(familia, tipo, proto)
+            s.settimeout(cada)
+            if origem:
+                s.bind(origem)
+            s.connect(casa)
+            s.settimeout(prazo if isinstance(prazo, (int, float)) else None)
+            return s
+        except OSError as e:
+            erro = e
+            if s:
+                s.close()
+    raise erro or OSError('endereço não encontrado')
+
+
+class Ligacao(HTTPSConnection):
+    def __init__(self, *a, **k):
+        super().__init__(*a, **k)
+        self._create_connection = liga
+
+
+class PorHttps(HTTPSHandler):
+    def https_open(self, req):
+        return self.do_open(Ligacao, req)
+
+
 class SemDesvio(HTTPRedirectHandler):
     def redirect_request(self, *a):
         return None  # a chave nunca segue para outro endereço
@@ -86,7 +121,7 @@ class Recusado(Exception):
 class Envio:
     def __init__(self, pasta, fonte, nome):
         self.arquivo, self.fonte, self.nome = pasta + '/servidor.json', fonte, nome
-        self.trava, self.acorda, self.abre = threading.RLock(), threading.Event(), build_opener(SemDesvio)
+        self.trava, self.acorda, self.abre = threading.RLock(), threading.Event(), build_opener(SemDesvio, PorHttps)
         self.estado = {'ultimo': None, 'erro': None, 'recusado': False, 'bytes': 0, 'conversas': 0}
         self.marcas, self.vez = {}, 0
         try:

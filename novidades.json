@@ -1,5 +1,13 @@
 [
  {
+  "versao": "3.10.2",
+  "data": "2026-12-30",
+  "titulo": "Ligação com o servidor não cai mais",
+  "itens": [
+   "Quando a rede perdia o IPv6, o site dizia que o computador estava desligado. Agora o painel usa o outro caminho em segundos."
+  ]
+ },
+ {
   "versao": "3.10.1",
   "data": "2026-12-29",
   "titulo": "Janela aberta sem cartões por cima",

@@ -19,7 +19,7 @@ import unicodedata
 from collections import defaultdict
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, quote, urlencode, urlparse
-from urllib.request import urlopen
+from urllib.request import build_opener
 
 import conta
 import contas
@@ -1801,7 +1801,7 @@ def buscar_dolar():
     datas = [d.strftime("'%m-%d-%Y'") for d in (hoje - dt.timedelta(days=12), hoje)]
     q = urlencode({'@dataInicial': datas[0], '@dataFinalCotacao': datas[1], '$top': 1,
                    '$orderby': 'dataHoraCotacao desc', '$format': 'json'}, quote_via=quote)
-    with urlopen(PTAX + q, timeout=20) as r:
+    with build_opener(envio.PorHttps).open(PTAX + q, timeout=20) as r:
         c = json.loads(r.read(65536))['value'][0]
     venda = float(c['cotacaoVenda'])
     if not 0.5 < venda < 100:

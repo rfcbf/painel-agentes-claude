@@ -252,7 +252,7 @@ O painel é Python puro e uma página só, sem dependências. O app do Mac é Sw
 | `windows/` | App do Windows |
 | `nuvem.py`, `servidor/` | Cópia para o servidor |
 | `demo/` | Demonstração com dados inventados |
-| `testes/` | Testes: `python3 testes/painel_teste.py` |
+| `testes/` | Testes: `python3 testes/painel_teste.py` e `python3 testes/rede_teste.py` |
 
 Os detalhes estão em [`docs/COMO-FUNCIONA.md`](docs/COMO-FUNCIONA.md). Abra uma [issue](https://github.com/rfcbf/painel-agentes-claude/issues) com a ideia ou mande um pull request para a `develop`.
 

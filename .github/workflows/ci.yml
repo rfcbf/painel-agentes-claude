@@ -20,6 +20,7 @@ jobs:
         with:
           python-version: '3.13'
       - run: python testes/painel_teste.py
+      - run: python testes/rede_teste.py
         env:
           PYTHONUTF8: '1'
   app:
