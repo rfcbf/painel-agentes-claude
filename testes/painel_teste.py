@@ -120,6 +120,22 @@ try:
         grava(ficha, json.dumps(s, ensure_ascii=False))
         i = next(x for x in json.loads(pede('/api/agora')[1])['itens'] if x['id'] == 'local_2')
         confere('revisar ' + nome, (i['estado'], i['motivo'], i['nao_vista']), espera)
+    # a conversa parou e o Claude disse que o trabalho continua: ou há um comando rodando, ou ela parou no meio
+    fundo = subprocess.Popen(['cmd.exe', '/c', 'ping -n 60 127.0.0.1 >nul'] if WIN else
+                             ['/bin/sh', '-c', ': /shell-snapshots/snapshot-x; sleep 60; :'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    dono = casa + '/.claude/sessions/102.json'
+    grava(dono, json.dumps({'pid': os.getpid(), 'sessionId': b, 'hostSessionId': 'local_2', 'status': 'idle', 'cwd': mae}))
+    for nome, idade, agendada, espera in (('com comando rodando', 5000, None, ('trabalhando', 'Em segundo plano')), ('sem comando', 5000, None, ('esperando', 'Parou no meio')),
+                                          ('de quatro dias atrás', 4 * 86_400_000, None, ('terminou', None)), ('agendada', 5000, 'x', ('terminou', None))):
+        s.update(lastTurnEdgeAt=agora - idade, scheduledTaskId=agendada, postTurnSummary={
+            'status_category': 'review_ready', 'needs_action': '', 'status_detail': 'faltam os testes', 'goes_on': True})
+        grava(ficha, json.dumps(s, ensure_ascii=False))
+        i = next(x for x in json.loads(pede('/api/agora')[1])['itens'] if x['id'] == 'local_2')
+        confere('continua, ' + nome, (i['estado'], i['motivo']), espera)
+        if fundo.poll() is None:
+            fundo.kill()
+            fundo.wait()
+            os.remove(dono)
     # quem ligou o painel fechou: ele também sai
     pai.kill()
     pai.wait()
