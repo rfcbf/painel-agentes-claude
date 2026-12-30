@@ -1,5 +1,15 @@
 [
  {
+  "versao": "3.10.4",
+  "data": "2026-12-30",
+  "titulo": "Selo de gasto mais claro",
+  "itens": [
+   "O selo agora diz Gastou 25x mais que o comum. Toque nele para ver o valor desta conversa e o de uma conversa comum do projeto.",
+   "A tela Agora avisa que as tarefas do coordenador que rodam na nuvem não aparecem no painel.",
+   "A tela não pisca mais: só muda o cartão que teve novidade, o resto fica parado."
+  ]
+ },
+ {
   "versao": "3.10.3",
   "data": "2026-12-30",
   "titulo": "Trabalho pela metade não some mais",
