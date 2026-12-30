@@ -19,6 +19,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
+      - run: python testes/rede_teste.py
       - run: python testes/painel_teste.py
         env:
           PYTHONUTF8: '1'
