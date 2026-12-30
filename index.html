@@ -999,10 +999,15 @@ function roboDe(i){ // "!" em quem espera você, "✓" em quem terminou e você 
   const g=sv('g',{class:'sinal'+(esp?'':' fim')});g.append(sv('path',{class:'fundo',d:'M42 0h46a42 42 0 0 1 42 42v78a10 10 0 0 1-10 10H42a42 42 0 0 1-42-42V42A42 42 0 0 1 42 0z'}),sv('path',{class:'risco',d:esp?'M65 32v38M65 98v1':'M36 68l20 20 38-44'}));
   const c=sv('g',{transform:'translate(-6 6)'});c.append(g);s.append(c);return s}
 const PORQUE='Pode estar rodando algo demorado ou parado em um pedido de autorização. Abra para conferir.';
+const gastoAberto=new Set();
+function seloGasto(i){ // tocar troca a comparação pelos dois valores
+  const b=el('button','selo caro'),poe=()=>{const v=gastoAberto.has(i.id);b.textContent=v?`${usd(i.custo)}, comum ${usd(i.custo/i.caro)}`:`Gastou ${nf(i.caro,i.caro<10?1:0)}x mais que o comum`;b.setAttribute('aria-pressed',v)};
+  b.title='Comparado com o valor do meio entre as outras conversas do mesmo projeto. Toque para ver os valores';
+  b.onclick=e=>{e.stopPropagation();gastoAberto.delete(i.id)||gastoAberto.add(i.id);poe()};poe();return b}
 function selos(i){const d=el('div','selos');
   if(i.coord&&i.estado!=='terminou'){const e=el('span','selo coordS','Pelo coordenador');e.title='O coordenador de um projeto do Claude abriu esta conversa';d.append(e)}
   if(travado(i)){const e=tempo(i.sinal,ts=>'Sem novidade '+ha(ts),'selo alerta');e.title=PORQUE;d.append(e)}
-  if(i.caro){const e=el('span','selo caro',`Custa ${nf(i.caro,i.caro<10?1:0)}x o normal do projeto`);e.title='Comparado com o custo do meio entre as outras sessões do mesmo projeto';d.append(e)}
+  if(i.caro)d.append(seloGasto(i));
   if(i.choque?.length){const e=el('span','selo alerta',i.choque.length>1?`Mexe nos mesmos arquivos que ${i.choque.length} agentes`:'Mexe no mesmo arquivo que outro agente');e.title=i.choque.map(c=>c.titulo+': '+c.arquivos.join(', ')).join('\n');d.append(e)}
   return d.children.length?d:null}
 const semSinal=t=>t.replace(/^[-•]\s+/,'');
